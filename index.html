@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уральский литературный меридиан | Год географии</title>
+    <title>Уральский литературный меридиан | Адвент-календарь</title>
     <style>
         * {
             margin: 0;
@@ -13,7 +13,6 @@
 
         body {
             font-family: 'Georgia', serif;
-            /* Глубокий бутылочно-зелёный фон */
             background-color: #0a2e22;
             min-height: 100vh;
             color: #f4e4c1;
@@ -21,7 +20,7 @@
             position: relative;
         }
 
-        /* --- ТУМАННОСТИ И ПОДСВЕТКИ (гарантированно видны) --- */
+        /* --- ТУМАННОСТИ И ПОДСВЕТКИ (усиленные, гарантированно видны) --- */
         .fog-container {
             position: fixed;
             top: 0;
@@ -36,44 +35,44 @@
         .fog-light {
             position: absolute;
             border-radius: 50%;
-            filter: blur(90px); /* Сильное размытие для эффекта туманности */
-            opacity: 0.35; /* Достаточно ярко, чтобы видеть на тёмном фоне */
-            animation: fogFloat 35s ease-in-out infinite alternate;
+            filter: blur(120px); /* Сильное размытие для эффекта мягкого свечения */
+            opacity: 0.5; /* Достаточно ярко, чтобы видеть на тёмном фоне */
+            animation: fogFloat 40s ease-in-out infinite alternate;
         }
 
         .fog-1 {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(90, 180, 120, 0.6), transparent 70%);
-            top: 5%;
-            left: 5%;
-            animation-duration: 40s;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(90, 180, 120, 0.7), transparent 70%);
+            top: -10%;
+            left: -5%;
+            animation-duration: 45s;
         }
 
         .fog-2 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(70, 160, 100, 0.5), transparent 70%);
-            bottom: 15%;
-            right: 10%;
-            animation-duration: 45s;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(70, 160, 100, 0.6), transparent 70%);
+            bottom: -10%;
+            right: -5%;
+            animation-duration: 50s;
             animation-delay: -15s;
         }
 
         .fog-3 {
-            width: 700px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(110, 190, 130, 0.4), transparent 70%);
-            top: 45%;
-            left: 35%;
-            animation-duration: 50s;
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(110, 190, 130, 0.5), transparent 70%);
+            top: 40%;
+            left: 30%;
+            animation-duration: 55s;
             animation-delay: -25s;
         }
 
         @keyframes fogFloat {
-            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-            50% { transform: translate(50px, -40px) scale(1.15); opacity: 0.45; }
-            100% { transform: translate(-40px, 50px) scale(0.95); opacity: 0.3; }
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            50% { transform: translate(60px, -50px) scale(1.2); opacity: 0.6; }
+            100% { transform: translate(-50px, 60px) scale(0.9); opacity: 0.4; }
         }
 
         .container {
@@ -93,10 +92,10 @@
         }
 
         .library-name {
-            font-size: 0.85em;
-            letter-spacing: 2px;
+            font-size: 0.9em;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            color: rgba(244, 228, 193, 0.75);
+            color: rgba(244, 228, 193, 0.8);
             margin-bottom: 25px;
             font-weight: normal;
         }
@@ -121,7 +120,7 @@
             margin-bottom: 15px;
             line-height: 1.2;
             font-weight: normal;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
         }
 
         @keyframes goldFlow {
@@ -130,8 +129,8 @@
         }
 
         .subtitle {
-            font-size: 1.15em;
-            color: rgba(244, 228, 193, 0.9);
+            font-size: 1.2em;
+            color: rgba(244, 228, 193, 0.95);
             font-style: italic;
             letter-spacing: 1px;
         }
@@ -355,7 +354,7 @@
             font-size: 1.1em;
             margin-bottom: 12px;
             letter-spacing: 1px;
-            font-weight: bold;
+            font-weight: normal;
         }
 
         .footer-contacts {
@@ -376,7 +375,7 @@
         }
 
         @media (max-width: 768px) {
-            h1 { font-size: 1.8em; }
+            h1 { font-size: 1.8em; letter-spacing: 1px; }
             .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
             .day-number { font-size: 2.2em; }
             .modal-content { padding: 25px; margin: 20px auto; }
@@ -393,19 +392,19 @@
 
     <div class="container">
         <header>
-            <div class="library-name">МБУК «Центральная городская библиотека» г. Нижний Тагил</div>
-            <h1>Уральский литературный меридиан</h1>
+            <div class="library-name">Муниципальное бюджетное учреждение культуры "Центральная городская библиотека" г.Нижний Тагил</div>
+            <h1>УРАЛЬСКИЙ ЛИТЕРАТУРНЫЙ МЕРИДИАН</h1>
             <div class="divider"></div>
-            <p class="subtitle">Виртуальная выставка к Году географии в России</p>
+            <p class="subtitle">Адвент-календарь к Году географии в России</p>
         </header>
 
         <div class="calendar-grid" id="calendarGrid"></div>
     </div>
 
     <footer>
-        <div class="footer-title">МБУК «Центральная городская библиотека» г. Нижний Тагил</div>
+        <div class="footer-title">Центральная городская библиотека</div>
         <div class="footer-contacts">
-            <div>Свердловская область, г. Нижний Тагил</div>
+            <div>г. Нижний Тагил, Свердловская область</div>
             <div>Email: <a href="mailto:chitaemvmeste@mail.ru">chitaemvmeste@mail.ru</a></div>
             <div style="margin-top: 15px; font-style: italic; opacity: 0.7; font-size: 0.85em;">© 2026 · Год географии в России</div>
         </div>
