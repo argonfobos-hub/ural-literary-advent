@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Уральский литературный меридиан | Адвент-календарь</title>
+    <!-- Подключаем красивые шрифты для диплома -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Marck+Script&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -86,9 +88,9 @@
             box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 215, 0, 0.4);
         }
         
-        /* Заблокированное состояние */
-        .day-box.locked { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8); }
-        .day-box.locked:hover { transform: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); border-color: #d4af37; }
+        /* Заблокированное состояние (строго по порядку) */
+        .day-box.locked { opacity: 0.35; cursor: not-allowed; filter: grayscale(1); }
+        .day-box.locked:hover { transform: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); border-color: #555; }
         .day-box.locked::after { display: none; }
         .lock-icon { font-size: 1.8em; margin-bottom: 5px; }
 
@@ -103,7 +105,7 @@
         }
         @keyframes particleFloat { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); } }
 
-        /* --- МОДАЛЬНОЕ ОКНО --- */
+        /* --- МОДАЛЬНЫЕ ОКНА --- */
         .modal {
             display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
             background-color: rgba(5, 20, 15, 0.92); animation: fadeIn 0.3s; overflow-y: auto;
@@ -125,7 +127,6 @@
         .quote { font-style: italic; border-left: 3px solid #d4af37; padding: 15px 20px; margin: 20px 0; color: #e8d5a3; background: rgba(212, 175, 55, 0.08); border-radius: 0 8px 8px 0; }
         .question { background: rgba(212, 175, 55, 0.12); padding: 18px; border-radius: 8px; margin-top: 25px; border: 1px solid rgba(212, 175, 55, 0.4); }
 
-        /* Аудио кнопка */
         .audio-btn {
             display: inline-flex; align-items: center; gap: 8px; background: rgba(212, 175, 55, 0.15);
             border: 1px solid #d4af37; color: #ffd700; padding: 8px 16px; border-radius: 20px;
@@ -134,7 +135,7 @@
         .audio-btn:hover { background: rgba(212, 175, 55, 0.3); }
         .audio-btn audio { height: 30px; width: 200px; margin-left: 10px; }
 
-        /* --- ПОДВАЛ И ДИПЛОМ --- */
+        /* --- ПОДВАЛ --- */
         footer { background: rgba(0, 0, 0, 0.4); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); margin-top: 40px; }
         .footer-title { color: #d4af37; font-size: 1.1em; margin-bottom: 15px; letter-spacing: 1px; line-height: 1.5; }
         .footer-contacts { color: rgba(244, 228, 193, 0.9); font-size: 1em; line-height: 2; }
@@ -150,19 +151,93 @@
         }
         .diploma-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
 
-        /* Стили для модального окна диплома */
-        .diploma-content {
-            background: #fff8dc; color: #0a2e22; border: 4px double #d4af37; text-align: center; padding: 40px;
+        /* --- ДИЗАЙНЕРСКИЙ ДИПЛОМ --- */
+        .diploma-card {
+            background: #fdfbf7;
+            color: #2c1810;
+            border: 4px double #d4af37;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            font-family: 'Cormorant Garamond', serif;
         }
-        .diploma-content h2 { color: #b8860b; -webkit-text-fill-color: #b8860b; text-shadow: none; font-family: 'Georgia', serif; }
-        .diploma-content p { color: #0a2e22; font-size: 1.1em; }
-        .diploma-seal { font-size: 3em; margin: 20px 0; }
+        .diploma-card::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid #b8860b;
+            pointer-events: none;
+        }
+        .diploma-card h2 {
+            color: #8b4513;
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            -webkit-text-fill-color: #8b4513;
+            text-shadow: none;
+        }
+        .diploma-card .subtitle-dip {
+            font-size: 1.2em;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .diploma-name-input {
+            width: 80%;
+            padding: 10px;
+            font-size: 1.2em;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid #d4af37;
+            background: transparent;
+            color: #2c1810;
+            font-family: 'Marck Script', cursive;
+            margin: 10px 0 20px 0;
+            outline: none;
+        }
+        .diploma-name-input::placeholder { color: #aaa; font-family: 'Georgia', serif; font-size: 0.8em; }
+        
+        .diploma-name-display {
+            font-family: 'Marck Script', cursive;
+            font-size: 3.5em;
+            color: #b8860b;
+            margin: 10px 0 20px 0;
+            border-bottom: 1px solid #d4af37;
+            display: inline-block;
+            padding: 0 30px 10px;
+            min-height: 1.2em;
+        }
+        .diploma-text { font-size: 1.3em; line-height: 1.6; color: #333; }
+        .diploma-seal { font-size: 4em; margin: 20px 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+        .diploma-footer {
+            margin-top: 30px;
+            font-size: 1em;
+            color: #666;
+            border-top: 1px solid #d4af37;
+            padding-top: 15px;
+        }
+        .generate-dip-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: #8b4513;
+            color: #fdfbf7;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+            transition: background 0.3s;
+        }
+        .generate-dip-btn:hover { background: #a0522d; }
 
         @media (max-width: 768px) {
             h1 { font-size: 1.8em; letter-spacing: 1px; }
             .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
             .day-number { font-size: 2.2em; }
-            .modal-content, .diploma-content { padding: 25px; margin: 20px auto; }
+            .modal-content, .diploma-card { padding: 25px 15px; margin: 20px auto; }
+            .diploma-name-display { font-size: 2.5em; }
         }
     </style>
 </head>
@@ -193,11 +268,11 @@
             <div>📞 +7 (3435) 412-888</div>
             <div>📘 VK: <a href="https://vk.com/cgbnt" target="_blank">общественная страница</a></div>
         </div>
-        <button class="diploma-btn" onclick="showDiploma()">🏆 Получить диплом знатока</button>
+        <button class="diploma-btn" onclick="openDiplomaModal()">🏆 Получить именной диплом</button>
         <div class="footer-copyright">© 2026 • Адвент-календарь «Уральский литературный меридиан»</div>
     </footer>
 
-    <!-- Основное модальное окно -->
+    <!-- Модальное окно дня -->
     <div id="modal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
@@ -207,25 +282,40 @@
 
     <!-- Модальное окно диплома -->
     <div id="diplomaModal" class="modal">
-        <div class="modal-content diploma-content">
-            <span class="close" onclick="closeDiploma()" style="color: #b8860b;">&times;</span>
-            <div class="diploma-seal">🏆</div>
-            <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
-            <p style="margin-top: 20px;">Настоящий сертификат подтверждает, что</p>
-            <p style="font-size: 1.4em; font-weight: bold; margin: 10px 0; color: #b8860b;">Любознательный читатель</p>
-            <p>успешно изучил <strong id="diplomaCount">0</strong> из 24 тайн</p>
-            <p style="font-style: italic; margin-top: 20px;">адвент-календаря «Уральский литературный меридиан»</p>
-            <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.7;" id="diplomaDate"></p>
-            <p style="margin-top: 10px; font-size: 0.9em; font-weight: bold;">МБУК «Центральная городская библиотека» г. Нижний Тагил</p>
+        <div class="modal-content" style="max-width: 600px; padding: 20px; background: transparent; border: none; box-shadow: none;">
+            <span class="close" onclick="closeDiploma()" style="color: #ffd700; top: 0; right: 0;">&times;</span>
+            <div class="diploma-card" id="diplomaCard">
+                <div class="diploma-seal">🏅</div>
+                <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
+                <div class="subtitle-dip">Уральский литературный меридиан</div>
+                
+                <p class="diploma-text">Настоящий документ подтверждает, что</p>
+                
+                <!-- Поле для ввода имени -->
+                <input type="text" id="userNameInput" class="diploma-name-input" placeholder="Введите ваше имя и фамилию" oninput="updateDiplomaName()">
+                <div id="diplomaNameDisplay" class="diploma-name-display"></div>
+                
+                <p class="diploma-text">успешно открыл(а) <strong id="diplomaCount" style="color: #8b4513; font-size: 1.4em;">0</strong> из 24 тайн<br>адвент-календаря и проявил(а) глубокие знания<br>географии и литературы Урала.</p>
+                
+                <div class="diploma-footer">
+                    <p id="diplomaDate" style="font-style: italic;"></p>
+                    <p style="margin-top: 10px; font-weight: bold;">МБУК «Центральная городская библиотека» г. Нижний Тагил</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="generate-dip-btn" onclick="window.print()">🖨️ Распечатать / Сохранить как PDF</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // ВАЖНО: Установите false перед публикацией на конкурс, чтобы включить реальную проверку дат!
-        // Пока стоит true, все дни открыты для вашего тестирования.
+        // ВАЖНО: Установите false перед публикацией на конкурс!
+        // При true все дни открыты для вашего тестирования.
         const DEBUG_MODE = true; 
 
-        const openedDays = new Set();
+        // Читаем прогресс из памяти браузера. Если DEBUG_MODE, открываем всё.
+        let maxOpenedDay = parseInt(localStorage.getItem('uralAdventMaxDay')) || 0;
+        if (DEBUG_MODE) maxOpenedDay = 24;
 
         const days = [
             { day: 1, title: "Философия уральского дела", author: "Д. Н. Мамин-Сибиряк", work: "«Приваловские миллионы»", location: "Вымышленный город Нарицк (реальный прототип — Екатеринбург)", image: "day-01.jpg", audio: "day-01.mp3", quote: "Завод жил своей особенной, замкнутой жизнью, и эта жизнь была полна своих маленьких радостей и больших горестей.", fact: "Мамин-Сибиряк первым в русской литературе сделал уральский завод не просто фоном, а живым организмом со своим характером и ритмом.", question: "Как звали главного героя романа, молодого наследника, который пытается навести порядок на доставшемся ему предприятии?" },
@@ -255,9 +345,11 @@
         ];
 
         const calendarGrid = document.getElementById('calendarGrid');
-        const today = new Date();
-        const currentDay = today.getDate();
-        const isDecember = today.getMonth() === 11; // 11 = Декабрь
+
+        function updateCounter() {
+            document.getElementById('openCounter').textContent = `Открыто тайн: ${maxOpenedDay} из 24`;
+        }
+        updateCounter();
 
         for (let i = 1; i <= 24; i++) {
             const dayData = days.find(d => d.day === i) || { day: i, title: `День ${i}`, author: "Скоро...", work: "", location: "", image: "", quote: "Контент в разработке...", fact: "", question: "" };
@@ -266,14 +358,16 @@
             dayBox.className = 'day-box';
             dayBox.style.animationDelay = `${i * 0.08}s`;
             
-            // Логика блокировки дат
-            const isLocked = !DEBUG_MODE && isDecember && i > currentDay;
+            // ЛОГИКА ПОСЛЕДОВАТЕЛЬНОГО ОТКРЫТИЯ:
+            // День заблокирован, если он больше, чем максимальный открытый день + 1
+            const isLocked = i > maxOpenedDay + 1;
+            
             if (isLocked) {
                 dayBox.classList.add('locked');
-                dayBox.innerHTML = `<div class="lock-icon">🔒</div><div class="day-number">${i}</div><div class="day-title">Откроется ${i} декабря</div>`;
+                dayBox.innerHTML = `<div class="lock-icon">🔒</div><div class="day-number">${i}</div><div class="day-title">Сначала откройте День ${i - 1}</div>`;
                 dayBox.onclick = (e) => {
                     e.stopPropagation();
-                    alert(`Эта тайна откроется только ${i} декабря! Заглядывать раньше времени нельзя 😉`);
+                    alert(`Соблюдайте порядок! Сначала откройте День ${i - 1}, чтобы перейти к Дню ${i}.`);
                 };
             } else {
                 dayBox.onclick = (e) => {
@@ -305,19 +399,33 @@
         }
 
         function openModal(data) {
-            openedDays.add(data.day);
-            document.getElementById('openCounter').textContent = `Открыто тайн: ${openedDays.size} из 24`;
+            // Обновляем максимальный открытый день, если текущий день больше
+            if (data.day > maxOpenedDay) {
+                maxOpenedDay = data.day;
+                localStorage.setItem('uralAdventMaxDay', maxOpenedDay);
+                updateCounter();
+                
+                // Перерисовываем сетку, чтобы открыть следующий день
+                calendarGrid.innerHTML = '';
+                for (let i = 1; i <= 24; i++) {
+                    // ... (повторяем логику отрисовки, но проще вызвать перезагрузку или обновить классы)
+                    // Для простоты и надежности просто перезагрузим страницу, 
+                    // но чтобы не терять анимацию, лучше обновить классы точечно.
+                    // Сделаем точечное обновление:
+                    const nextBox = calendarGrid.children[data.day - 1]; // индекс = day - 1
+                    if (nextBox && data.day === maxOpenedDay) {
+                       // Этот блок уже открыт, снимаем lock со следующего
+                    }
+                }
+                // Самый надежный способ для пользователя - просто обновить сетку
+                renderGrid();
+            }
 
             const modal = document.getElementById('modal');
             const modalBody = document.getElementById('modalBody');
             
             const imageHtml = data.image ? `<img src="${data.image}" alt="${data.title}" class="modal-image" onerror="this.style.display='none'">` : '';
-            
-            const audioHtml = data.audio ? `
-                <div class="audio-btn">
-                    <span>🎧 Послушать цитату:</span>
-                    <audio controls src="${data.audio}"></audio>
-                </div>` : '';
+            const audioHtml = data.audio ? `<div class="audio-btn"><span>🎧 Послушать цитату:</span><audio controls src="${data.audio}"></audio></div>` : '';
             
             modalBody.innerHTML = `
                 ${imageHtml}
@@ -336,12 +444,40 @@
             modal.style.display = 'block';
         }
 
+        function renderGrid() {
+            calendarGrid.innerHTML = '';
+            for (let i = 1; i <= 24; i++) {
+                const dayData = days.find(d => d.day === i) || { day: i, title: `День ${i}` };
+                const dayBox = document.createElement('div');
+                dayBox.className = 'day-box';
+                dayBox.style.animationDelay = `${i * 0.08}s`;
+                
+                const isLocked = i > maxOpenedDay + 1;
+                if (isLocked) {
+                    dayBox.classList.add('locked');
+                    dayBox.innerHTML = `<div class="lock-icon">🔒</div><div class="day-number">${i}</div><div class="day-title">Сначала откройте День ${i - 1}</div>`;
+                    dayBox.onclick = (e) => { e.stopPropagation(); alert(`Соблюдайте порядок! Сначала откройте День ${i - 1}.`); };
+                } else {
+                    dayBox.onclick = (e) => { createParticles(e, dayBox); openModal(dayData); };
+                    dayBox.onmouseenter = (e) => createParticles(e, dayBox);
+                    dayBox.innerHTML = `<div class="day-number">${i}</div><div class="day-title">${dayData.title}</div>`;
+                }
+                calendarGrid.appendChild(dayBox);
+            }
+        }
+
         function closeModal() { document.getElementById('modal').style.display = 'none'; }
 
-        function showDiploma() {
-            document.getElementById('diplomaCount').textContent = openedDays.size;
-            document.getElementById('diplomaDate').textContent = `Дата получения: ${today.toLocaleDateString('ru-RU')}`;
+        function openDiplomaModal() {
+            document.getElementById('diplomaCount').textContent = maxOpenedDay;
+            const today = new Date();
+            document.getElementById('diplomaDate').textContent = `Дата получения: ${today.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}`;
             document.getElementById('diplomaModal').style.display = 'block';
+        }
+
+        function updateDiplomaName() {
+            const inputVal = document.getElementById('userNameInput').value;
+            document.getElementById('diplomaNameDisplay').textContent = inputVal;
         }
 
         function closeDiploma() { document.getElementById('diplomaModal').style.display = 'none'; }
