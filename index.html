@@ -52,20 +52,16 @@
         .day-number { font-size: 2.8em; font-weight: bold; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3); margin-bottom: 8px; }
         .day-title { font-size: 0.85em; text-align: center; padding: 0 10px; color: #f4e4c1; line-height: 1.3; }
 
-        /* Кнопки под календарем */
-        .buttons-container { text-align: center; margin-bottom: 60px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
-        .btn {
+        /* Кнопка диплома под календарем */
+        .diploma-btn-container { text-align: center; margin-bottom: 60px; }
+        .diploma-btn {
             display: inline-block; padding: 14px 40px;
             background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b); background-size: 200% 100%;
             color: #0a2e22; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;
             font-size: 1.2em; transition: all 0.3s; animation: goldFlow 3s linear infinite;
             box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
         }
-        .btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
-        .btn-secondary {
-            background: linear-gradient(90deg, #555, #777, #555);
-            color: #fff;
-        }
+        .diploma-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
 
         /* --- ИСКРЫ --- */
         .particle { position: absolute; width: 6px; height: 6px; background: radial-gradient(circle, #fff8dc 0%, #ffd700 40%, transparent 70%); border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255, 215, 0, 0.5); animation: particleFloat 1.2s ease-out forwards; }
@@ -88,8 +84,22 @@
         
         .answer { display: none; margin-top: 15px; padding: 15px; background: rgba(76, 175, 80, 0.15); border: 1px solid #4CAF50; border-radius: 8px; color: #a5d6a7; }
         .answer.show { display: block; }
-        .show-answer-btn { margin-top: 10px; padding: 8px 16px; background: rgba(76, 175, 80, 0.2); border: 1px solid #4CAF50; color: #a5d6a7; border-radius: 5px; cursor: pointer; font-size: 0.9em; transition: all 0.3s; }
-        .show-answer-btn:hover { background: rgba(76, 175, 80, 0.3); }
+        
+        /* Кнопка ответа — отдельной строкой под текстом вопроса */
+        .show-answer-btn {
+            display: block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4CAF50;
+            color: #a5d6a7;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+        }
+        .show-answer-btn:hover { background: rgba(76, 175, 80, 0.35); color: #c8e6c9; }
 
         /* --- ПОДВАЛ --- */
         footer { background: rgba(0, 0, 0, 0.4); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); margin-top: 40px; }
@@ -214,9 +224,8 @@
 
         <div class="calendar-grid" id="calendarGrid"></div>
         
-        <div class="buttons-container">
-            <button class="btn btn-secondary" onclick="showAllAnswers()">📖 Показать все ответы</button>
-            <button class="btn" onclick="openDiplomaModal()">🏆 Получить именной диплом</button>
+        <div class="diploma-btn-container">
+            <button class="diploma-btn" onclick="openDiplomaModal()">🏆 Получить именной диплом</button>
         </div>
     </div>
 
@@ -231,6 +240,7 @@
         <div class="footer-copyright">© 2026 • Адвент-календарь «Уральский литературный меридиан»</div>
     </footer>
 
+    <!-- Модальное окно дня -->
     <div id="modal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
@@ -238,6 +248,7 @@
         </div>
     </div>
 
+    <!-- Модальное окно диплома -->
     <div id="diplomaModal" class="modal">
         <div class="modal-content" style="max-width: 650px; padding: 20px; background: transparent; border: none; box-shadow: none;">
             <span class="close" onclick="closeDiploma()" style="color: #ffd700; top: 0; right: 0;">&times;</span>
@@ -263,16 +274,8 @@
         </div>
     </div>
 
-    <div id="answersModal" class="modal">
-        <div class="modal-content" style="max-width: 800px;">
-            <span class="close" onclick="closeAnswersModal()">&times;</span>
-            <h2 style="text-align: center; margin-bottom: 30px;">📖 Все ответы</h2>
-            <div id="answersList"></div>
-        </div>
-    </div>
-
     <script>
-        const DEBUG_MODE = true;
+        const DEBUG_MODE = true; // Поменяйте на false перед публикацией!
 
         let maxOpenedDay = parseInt(localStorage.getItem('uralAdventMaxDay')) || 0;
         if (DEBUG_MODE) maxOpenedDay = 24;
@@ -360,6 +363,7 @@
                 renderGrid();
             }
 
+            // МАГИЯ 24-го ДНЯ: Включаем гирлянды!
             if (data.day === 24) {
                 document.body.classList.add('show-garlands');
             }
@@ -394,26 +398,6 @@
 
         function closeModal() { document.getElementById('modal').style.display = 'none'; }
 
-        function showAllAnswers() {
-            const answersList = document.getElementById('answersList');
-            let html = '';
-            for (let i = 1; i <= maxOpenedDay; i++) {
-                const dayData = days.find(d => d.day === i);
-                if (dayData) {
-                    html += `
-                        <div style="margin-bottom: 20px; padding: 15px; background: rgba(212, 175, 55, 0.08); border-radius: 8px; border-left: 3px solid #d4af37;">
-                            <strong style="color: #ffd700;">День ${dayData.day}: ${dayData.title}</strong><br>
-                            <em style="color: #a5d6a7;">Ответ: ${dayData.answer}</em>
-                        </div>
-                    `;
-                }
-            }
-            answersList.innerHTML = html;
-            document.getElementById('answersModal').style.display = 'block';
-        }
-
-        function closeAnswersModal() { document.getElementById('answersModal').style.display = 'none'; }
-
         function openDiplomaModal() {
             document.getElementById('diplomaCount').textContent = maxOpenedDay;
             const today = new Date();
@@ -426,7 +410,6 @@
         window.onclick = function(event) {
             if (event.target == document.getElementById('modal')) closeModal();
             if (event.target == document.getElementById('diplomaModal')) closeDiploma();
-            if (event.target == document.getElementById('answersModal')) closeAnswersModal();
         }
     </script>
 </body>
