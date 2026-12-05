@@ -20,7 +20,7 @@
             position: relative;
         }
 
-        /* --- ТУМАННОСТИ И ПОДСВЕТКИ (усиленные, гарантированно видны) --- */
+        /* --- ТУМАННОСТИ И ПОДСВЕТКИ --- */
         .fog-container {
             position: fixed;
             top: 0;
@@ -35,8 +35,8 @@
         .fog-light {
             position: absolute;
             border-radius: 50%;
-            filter: blur(120px); /* Сильное размытие для эффекта мягкого свечения */
-            opacity: 0.5; /* Достаточно ярко, чтобы видеть на тёмном фоне */
+            filter: blur(120px);
+            opacity: 0.5;
             animation: fogFloat 40s ease-in-out infinite alternate;
         }
 
@@ -86,23 +86,24 @@
         /* --- ШАПКА --- */
         header {
             text-align: center;
-            padding: 50px 20px 30px;
+            padding: 40px 20px 20px;
             background: transparent;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
         }
 
         .library-name {
-            font-size: 0.9em;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(244, 228, 193, 0.8);
+            font-size: 1em;
+            letter-spacing: 1px;
+            color: rgba(244, 228, 193, 0.9);
             margin-bottom: 25px;
             font-weight: normal;
+            line-height: 1.5;
+            /* Убрали text-transform: uppercase, теперь как в предложениях */
         }
 
         h1 {
             font-size: 2.8em;
-            text-transform: uppercase; /* ВСЕ ЗАГЛАВНЫЕ */
+            text-transform: uppercase; /* Название проекта остается заглавными */
             background: linear-gradient(
                 90deg, 
                 #b8860b 0%, 
@@ -342,8 +343,8 @@
 
         /* --- ПОДВАЛ --- */
         footer {
-            background: rgba(0, 0, 0, 0.35);
-            padding: 35px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px 20px;
             text-align: center;
             border-top: 1px solid rgba(212, 175, 55, 0.3);
             margin-top: 40px;
@@ -352,15 +353,15 @@
         .footer-title {
             color: #d4af37;
             font-size: 1.1em;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             letter-spacing: 1px;
-            font-weight: normal;
+            line-height: 1.5;
         }
 
         .footer-contacts {
-            color: rgba(244, 228, 193, 0.8);
-            font-size: 0.95em;
-            line-height: 1.8;
+            color: rgba(244, 228, 193, 0.9);
+            font-size: 1em;
+            line-height: 2;
         }
 
         .footer-contacts a {
@@ -372,6 +373,14 @@
         .footer-contacts a:hover {
             color: #fff8dc;
             text-decoration: underline;
+        }
+
+        .footer-copyright {
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.7;
+            font-size: 0.9em;
+            color: rgba(244, 228, 193, 0.8);
         }
 
         @media (max-width: 768px) {
@@ -392,7 +401,7 @@
 
     <div class="container">
         <header>
-            <div class="library-name">Муниципальное бюджетное учреждение культуры "Центральная городская библиотека" г.Нижний Тагил</div>
+            <div class="library-name">Муниципальное бюджетное учреждение культуры<br>«Центральная городская библиотека» г. Нижний Тагил</div>
             <h1>УРАЛЬСКИЙ ЛИТЕРАТУРНЫЙ МЕРИДИАН</h1>
             <div class="divider"></div>
             <p class="subtitle">Адвент-календарь к Году географии в России</p>
@@ -402,12 +411,14 @@
     </div>
 
     <footer>
-        <div class="footer-title">Центральная городская библиотека</div>
+        <div class="footer-title">Муниципальное бюджетное учреждение культуры<br>«Центральная городская библиотека»</div>
         <div class="footer-contacts">
-            <div>г. Нижний Тагил, Свердловская область</div>
-            <div>Email: <a href="mailto:chitaemvmeste@mail.ru">chitaemvmeste@mail.ru</a></div>
-            <div style="margin-top: 15px; font-style: italic; opacity: 0.7; font-size: 0.85em;">© 2026 · Год географии в России</div>
+            <div>📍 г. Нижний Тагил</div>
+            <div>📧 <a href="mailto:cgb@tagillib.ru">cgb@tagillib.ru</a></div>
+            <div>📞 +7 (3435) 412-888</div>
+            <div>📘 VK: <a href="https://vk.com/cgbnt" target="_blank">общественная страница</a></div>
         </div>
+        <div class="footer-copyright">© 2026 • Адвент-календарь «Уральский литературный меридиан»</div>
     </footer>
 
     <div id="modal" class="modal">
@@ -460,7 +471,7 @@
                 location: "Нижний Тагил, Лисья гора",
                 image: "day-04.jpg",
                 quote: "Настоящий уральский город, с душой и характером...",
-                fact: "Тагильский металл использовался для строительства Эйфелевой башни в Париже и Статуи Свободы в Нью-Йорке. Урал буквально «держал» на себе мировую индустрию.",
+                fact: "Тагильский металл использовался для строительства Эйфелевой башни в Париже и Статуи Свободы в Нью-Йорке.",
                 question: "Как называется знаменитая гора-символ Нижнего Тагила?"
             },
             {
@@ -493,7 +504,7 @@
                 location: "Горнозаводской Урал",
                 image: "day-07.jpg",
                 quote: "В каждом камне своя история, в каждой горе своя тайна...",
-                fact: "Бажов собирал уральские легенды и предания более 20 лет, создав уникальный литературный мир, основанный на реальных местах.",
+                fact: "Бажов собирал уральские легенды и предания более 20 лет, создав уникальный литературный мир.",
                 question: "Какой сказ Бажова вы знаете лучше всего?"
             }
         ];
