@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Уральский литературный меридиан | Адвент-календарь</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Georgia', serif;
@@ -22,377 +18,155 @@
 
         /* --- ТУМАННОСТИ И ПОДСВЕТКИ --- */
         .fog-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
         }
-
         .fog-light {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.5;
+            position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.5;
             animation: fogFloat 40s ease-in-out infinite alternate;
         }
-
         .fog-1 {
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(90, 180, 120, 0.7), transparent 70%);
-            top: -10%;
-            left: -5%;
-            animation-duration: 45s;
+            width: 700px; height: 700px; background: radial-gradient(circle, rgba(90, 180, 120, 0.7), transparent 70%);
+            top: -10%; left: -5%; animation-duration: 45s;
         }
-
         .fog-2 {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(70, 160, 100, 0.6), transparent 70%);
-            bottom: -10%;
-            right: -5%;
-            animation-duration: 50s;
-            animation-delay: -15s;
+            width: 600px; height: 600px; background: radial-gradient(circle, rgba(70, 160, 100, 0.6), transparent 70%);
+            bottom: -10%; right: -5%; animation-duration: 50s; animation-delay: -15s;
         }
-
         .fog-3 {
-            width: 800px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(110, 190, 130, 0.5), transparent 70%);
-            top: 40%;
-            left: 30%;
-            animation-duration: 55s;
-            animation-delay: -25s;
+            width: 800px; height: 500px; background: radial-gradient(circle, rgba(110, 190, 130, 0.5), transparent 70%);
+            top: 40%; left: 30%; animation-duration: 55s; animation-delay: -25s;
         }
-
         @keyframes fogFloat {
             0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
             50% { transform: translate(60px, -50px) scale(1.2); opacity: 0.6; }
             100% { transform: translate(-50px, 60px) scale(0.9); opacity: 0.4; }
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            padding: 0 20px;
-        }
+        .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; padding: 0 20px; }
 
         /* --- ШАПКА --- */
-        header {
-            text-align: center;
-            padding: 40px 20px 20px;
-            background: transparent;
-            margin-bottom: 10px;
-        }
-
+        header { text-align: center; padding: 40px 20px 20px; background: transparent; margin-bottom: 10px; }
         .library-name {
-            font-size: 1em;
-            letter-spacing: 1px;
-            color: rgba(244, 228, 193, 0.9);
-            margin-bottom: 25px;
-            font-weight: normal;
-            line-height: 1.5;
-            /* Убрали text-transform: uppercase, теперь как в предложениях */
+            font-size: 1em; letter-spacing: 1px; color: rgba(244, 228, 193, 0.9);
+            margin-bottom: 15px; font-weight: normal; line-height: 1.5;
         }
-
+        .counter {
+            color: #ffd700; font-size: 1.1em; margin-bottom: 20px; font-style: italic;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
         h1 {
-            font-size: 2.8em;
-            text-transform: uppercase; /* Название проекта остается заглавными */
-            background: linear-gradient(
-                90deg, 
-                #b8860b 0%, 
-                #ffd700 20%, 
-                #fff8dc 40%, 
-                #ffd700 60%, 
-                #b8860b 80%,
-                #ffd700 100%
-            );
-            background-size: 200% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: goldFlow 6s linear infinite;
-            margin-bottom: 15px;
-            line-height: 1.2;
-            font-weight: normal;
-            letter-spacing: 2px;
+            font-size: 2.8em; text-transform: uppercase;
+            background: linear-gradient(90deg, #b8860b 0%, #ffd700 20%, #fff8dc 40%, #ffd700 60%, #b8860b 80%, #ffd700 100%);
+            background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: goldFlow 6s linear infinite; margin-bottom: 15px; line-height: 1.2; font-weight: normal; letter-spacing: 2px;
         }
-
-        @keyframes goldFlow {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
-        }
-
-        .subtitle {
-            font-size: 1.2em;
-            color: rgba(244, 228, 193, 0.95);
-            font-style: italic;
-            letter-spacing: 1px;
-        }
-
-        .divider {
-            width: 180px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #d4af37, transparent);
-            margin: 25px auto;
-        }
+        @keyframes goldFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        .subtitle { font-size: 1.2em; color: rgba(244, 228, 193, 0.95); font-style: italic; letter-spacing: 1px; }
+        .divider { width: 180px; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); margin: 25px auto; }
 
         /* --- КАЛЕНДАРЬ --- */
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
-            padding: 20px 0;
-        }
-
+        .calendar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 25px; margin-bottom: 60px; padding: 20px 0; }
         .day-box {
-            aspect-ratio: 1;
-            background: linear-gradient(145deg, #0f2a1f 0%, #081a13 100%);
-            border: 2px solid #d4af37;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 
-                0 4px 20px rgba(0, 0, 0, 0.5),
-                inset 0 1px 0 rgba(212, 175, 55, 0.2);
-            opacity: 0;
-            transform: translateY(30px);
-            animation: boxAppear 0.7s ease forwards;
+            aspect-ratio: 1; background: linear-gradient(145deg, #0f2a1f 0%, #081a13 100%);
+            border: 2px solid #d4af37; border-radius: 8px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; cursor: pointer; transition: all 0.4s ease;
+            position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+            opacity: 0; transform: translateY(30px); animation: boxAppear 0.7s ease forwards;
         }
-
-        @keyframes boxAppear {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
+        @keyframes boxAppear { to { opacity: 1; transform: translateY(0); } }
         .day-box::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
+            content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
             background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent 70%);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: all 0.5s ease;
-            pointer-events: none;
+            border-radius: 50%; transform: translate(-50%, -50%); transition: all 0.5s ease; pointer-events: none;
         }
-
-        .day-box:hover::after {
-            width: 200%;
-            height: 200%;
-        }
-
+        .day-box:hover::after { width: 200%; height: 200%; }
         .day-box:hover {
-            transform: translateY(-8px) scale(1.04);
-            border-color: #ffd700;
-            box-shadow: 
-                0 12px 40px rgba(212, 175, 55, 0.4),
-                inset 0 1px 0 rgba(255, 215, 0, 0.4);
+            transform: translateY(-8px) scale(1.04); border-color: #ffd700;
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 215, 0, 0.4);
         }
+        
+        /* Заблокированное состояние */
+        .day-box.locked { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8); }
+        .day-box.locked:hover { transform: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); border-color: #d4af37; }
+        .day-box.locked::after { display: none; }
+        .lock-icon { font-size: 1.8em; margin-bottom: 5px; }
 
-        .day-number {
-            font-size: 2.8em;
-            font-weight: bold;
-            color: #ffd700;
-            text-shadow: 
-                0 0 15px rgba(255, 215, 0, 0.6),
-                0 0 30px rgba(255, 215, 0, 0.3);
-            margin-bottom: 8px;
-        }
-
-        .day-title {
-            font-size: 0.85em;
-            text-align: center;
-            padding: 0 10px;
-            color: #f4e4c1;
-            line-height: 1.3;
-        }
+        .day-number { font-size: 2.8em; font-weight: bold; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3); margin-bottom: 8px; }
+        .day-title { font-size: 0.85em; text-align: center; padding: 0 10px; color: #f4e4c1; line-height: 1.3; }
 
         /* --- ИСКРЫ --- */
         .particle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background: radial-gradient(circle, #fff8dc 0%, #ffd700 40%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            box-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255, 215, 0, 0.5);
+            position: absolute; width: 6px; height: 6px; background: radial-gradient(circle, #fff8dc 0%, #ffd700 40%, transparent 70%);
+            border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255, 215, 0, 0.5);
             animation: particleFloat 1.2s ease-out forwards;
         }
-
-        @keyframes particleFloat {
-            0% { opacity: 1; transform: translate(0, 0) scale(1); }
-            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); }
-        }
+        @keyframes particleFloat { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); } }
 
         /* --- МОДАЛЬНОЕ ОКНО --- */
         .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(5, 20, 15, 0.92);
-            animation: fadeIn 0.3s;
-            overflow-y: auto;
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(5, 20, 15, 0.92); animation: fadeIn 0.3s; overflow-y: auto;
         }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         .modal-content {
-            background: linear-gradient(135deg, #0f2a1f 0%, #081a13 100%);
-            margin: 40px auto;
-            padding: 40px;
-            border: 2px solid #d4af37;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 750px;
-            position: relative;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-            animation: modalOpen 0.5s ease;
+            background: linear-gradient(135deg, #0f2a1f 0%, #081a13 100%); margin: 40px auto; padding: 40px;
+            border: 2px solid #d4af37; border-radius: 12px; width: 90%; max-width: 750px; position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7); animation: modalOpen 0.5s ease;
         }
+        @keyframes modalOpen { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close { position: absolute; right: 20px; top: 15px; font-size: 2em; color: #d4af37; cursor: pointer; transition: all 0.3s; line-height: 1; }
+        .close:hover { color: #ffd700; transform: rotate(90deg); }
 
-        @keyframes modalOpen {
-            from { transform: scale(0.85); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
+        .modal-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 25px; border: 1px solid rgba(212, 175, 55, 0.4); }
+        .modal h2 { color: #ffd700; margin-bottom: 20px; font-size: 1.8em; text-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+        .modal h3 { color: #d4af37; margin: 20px 0 10px 0; font-size: 1.2em; }
+        .modal p { line-height: 1.8; margin-bottom: 15px; color: #f4e4c1; }
+        .quote { font-style: italic; border-left: 3px solid #d4af37; padding: 15px 20px; margin: 20px 0; color: #e8d5a3; background: rgba(212, 175, 55, 0.08); border-radius: 0 8px 8px 0; }
+        .question { background: rgba(212, 175, 55, 0.12); padding: 18px; border-radius: 8px; margin-top: 25px; border: 1px solid rgba(212, 175, 55, 0.4); }
 
-        .close {
-            position: absolute;
-            right: 20px;
-            top: 15px;
-            font-size: 2em;
-            color: #d4af37;
-            cursor: pointer;
-            transition: all 0.3s;
-            line-height: 1;
+        /* Аудио кнопка */
+        .audio-btn {
+            display: inline-flex; align-items: center; gap: 8px; background: rgba(212, 175, 55, 0.15);
+            border: 1px solid #d4af37; color: #ffd700; padding: 8px 16px; border-radius: 20px;
+            cursor: pointer; margin-top: 15px; font-size: 0.95em; transition: all 0.3s;
         }
+        .audio-btn:hover { background: rgba(212, 175, 55, 0.3); }
+        .audio-btn audio { height: 30px; width: 200px; margin-left: 10px; }
 
-        .close:hover {
-            color: #ffd700;
-            transform: rotate(90deg);
+        /* --- ПОДВАЛ И ДИПЛОМ --- */
+        footer { background: rgba(0, 0, 0, 0.4); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); margin-top: 40px; }
+        .footer-title { color: #d4af37; font-size: 1.1em; margin-bottom: 15px; letter-spacing: 1px; line-height: 1.5; }
+        .footer-contacts { color: rgba(244, 228, 193, 0.9); font-size: 1em; line-height: 2; }
+        .footer-contacts a { color: #ffd700; text-decoration: none; transition: color 0.3s; }
+        .footer-contacts a:hover { color: #fff8dc; text-decoration: underline; }
+        .footer-copyright { margin-top: 20px; font-style: italic; opacity: 0.7; font-size: 0.9em; color: rgba(244, 228, 193, 0.8); }
+        
+        .diploma-btn {
+            display: inline-block; margin-top: 25px; padding: 12px 30px;
+            background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b); background-size: 200% 100%;
+            color: #0a2e22; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;
+            font-size: 1.1em; transition: all 0.3s; animation: goldFlow 3s linear infinite;
         }
+        .diploma-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
 
-        .modal-image {
-            width: 100%;
-            max-height: 300px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
+        /* Стили для модального окна диплома */
+        .diploma-content {
+            background: #fff8dc; color: #0a2e22; border: 4px double #d4af37; text-align: center; padding: 40px;
         }
-
-        .modal h2 {
-            color: #ffd700;
-            margin-bottom: 20px;
-            font-size: 1.8em;
-            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-        }
-
-        .modal h3 {
-            color: #d4af37;
-            margin: 20px 0 10px 0;
-            font-size: 1.2em;
-        }
-
-        .modal p {
-            line-height: 1.8;
-            margin-bottom: 15px;
-            color: #f4e4c1;
-        }
-
-        .quote {
-            font-style: italic;
-            border-left: 3px solid #d4af37;
-            padding: 15px 20px;
-            margin: 20px 0;
-            color: #e8d5a3;
-            background: rgba(212, 175, 55, 0.08);
-            border-radius: 0 8px 8px 0;
-        }
-
-        .question {
-            background: rgba(212, 175, 55, 0.12);
-            padding: 18px;
-            border-radius: 8px;
-            margin-top: 25px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-        }
-
-        /* --- ПОДВАЛ --- */
-        footer {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 40px 20px;
-            text-align: center;
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-            margin-top: 40px;
-        }
-
-        .footer-title {
-            color: #d4af37;
-            font-size: 1.1em;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
-            line-height: 1.5;
-        }
-
-        .footer-contacts {
-            color: rgba(244, 228, 193, 0.9);
-            font-size: 1em;
-            line-height: 2;
-        }
-
-        .footer-contacts a {
-            color: #ffd700;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-contacts a:hover {
-            color: #fff8dc;
-            text-decoration: underline;
-        }
-
-        .footer-copyright {
-            margin-top: 20px;
-            font-style: italic;
-            opacity: 0.7;
-            font-size: 0.9em;
-            color: rgba(244, 228, 193, 0.8);
-        }
+        .diploma-content h2 { color: #b8860b; -webkit-text-fill-color: #b8860b; text-shadow: none; font-family: 'Georgia', serif; }
+        .diploma-content p { color: #0a2e22; font-size: 1.1em; }
+        .diploma-seal { font-size: 3em; margin: 20px 0; }
 
         @media (max-width: 768px) {
             h1 { font-size: 1.8em; letter-spacing: 1px; }
             .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
             .day-number { font-size: 2.2em; }
-            .modal-content { padding: 25px; margin: 20px auto; }
+            .modal-content, .diploma-content { padding: 25px; margin: 20px auto; }
         }
     </style>
 </head>
 <body>
-    <!-- Туманности на фоне -->
     <div class="fog-container">
         <div class="fog-light fog-1"></div>
         <div class="fog-light fog-2"></div>
@@ -402,6 +176,7 @@
     <div class="container">
         <header>
             <div class="library-name">Муниципальное бюджетное учреждение культуры<br>«Центральная городская библиотека» г. Нижний Тагил</div>
+            <div class="counter" id="openCounter">Открыто тайн: 0 из 24</div>
             <h1>УРАЛЬСКИЙ ЛИТЕРАТУРНЫЙ МЕРИДИАН</h1>
             <div class="divider"></div>
             <p class="subtitle">Адвент-календарь к Году географии в России</p>
@@ -418,9 +193,11 @@
             <div>📞 +7 (3435) 412-888</div>
             <div>📘 VK: <a href="https://vk.com/cgbnt" target="_blank">общественная страница</a></div>
         </div>
+        <button class="diploma-btn" onclick="showDiploma()">🏆 Получить диплом знатока</button>
         <div class="footer-copyright">© 2026 • Адвент-календарь «Уральский литературный меридиан»</div>
     </footer>
 
+    <!-- Основное модальное окно -->
     <div id="modal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
@@ -428,369 +205,151 @@
         </div>
     </div>
 
-   <script>
-    const days = [
-        {
-            day: 1,
-            title: "Философия уральского дела",
-            author: "Д. Н. Мамин-Сибиряк",
-            work: "«Приваловские миллионы»",
-            location: "Вымышленный город Нарицк (реальный прототип — Екатеринбург)",
-            image: "day-01.jpg",
-            quote: "Завод жил своей особенной, замкнутой жизнью, и эта жизнь была полна своих маленьких радостей и больших горестей.",
-            fact: "Мамин-Сибиряк первым в русской литературе сделал уральский завод не просто фоном, а живым организмом со своим характером и ритмом.",
-            question: "Как звали главного героя романа, молодого наследника, который пытается навести порядок на доставшемся ему предприятии?"
-        },
-        {
-            day: 2,
-            title: "Тайна Сысертских гор",
-            author: "П. П. Бажов",
-            work: "«Каменный цветок»",
-            location: "г. Сысерть, окрестные горы",
-            image: "day-02.jpg",
-            quote: "Тут, вишь, какая штука: камень он хоть и твердый, а тоже жить хочет. Только жизнь у него своя, каменная...",
-            fact: "Реальные прототипы бажовских мест легко узнать: это окрестности Сысерти, где писатель жил и работал в молодости.",
-            question: "Из какого именно уральского минерала, добываемого в Гумёшевском руднике, Данила пытался воссоздать красоту живого растения?"
-        },
-        {
-            day: 3,
-            title: "Малахитовое сердце Урала",
-            author: "П. П. Бажов",
-            work: "«Малахитовая шкатулка»",
-            location: "г. Полевской, Гумёшевский рудник",
-            image: "day-03.jpg",
-            quote: "Малахит-то наш не простой камень, он с нутром, с душой. Как посветишь на него, так он и играет, будто живой.",
-            fact: "Гумёшевский рудник называют «малахитовой кладовой Урала». Отсюда камень везли для знаменитых изделий уральских камнерезов.",
-            question: "Какой знаменитый петербургский музей украшен малахитовыми колоннами и «вазой-торшером» из уральского камня?"
-        },
-        {
-            day: 4,
-            title: "Нижний Тагил: город с характером",
-            author: "Д. Н. Мамин-Сибиряк",
-            work: "Очерки об Урале",
-            location: "Нижний Тагил, Лисья гора",
-            image: "day-04.jpg",
-            quote: "Настоящий уральский город, с душой и характером...",
-            fact: "Тагильский металл использовался для строительства Эйфелевой башни в Париже и Статуи Свободы в Нью-Йорке.",
-            question: "Какое изобретение крепостных мастеров Ефима и Мирона Черепановых прославило Нижний Тагил на весь мир?"
-        },
-        {
-            day: 5,
-            title: "Река, текущая сквозь Урал",
-            author: "Л. Юзефович",
-            work: "«Зимний путь»",
-            location: "Река Чусовая",
-            image: "day-05.jpg",
-            quote: "Чусовая – единственная в мире река, которая течет не с Урала, а сквозь Урал, прорезая его с востока на запад.",
-            fact: "На берегах Чусовой находится более 120 каменных бойцов (скал), многие из которых имеют литературные названия.",
-            question: "Почему скалы на Чусовой называют «бойцами» и какую опасность они представляли для барок при сплаве?"
-        },
-        {
-            day: 6,
-            title: "Серебряное копытце",
-            author: "П. П. Бажов",
-            work: "«Серебряное копытце»",
-            location: "Окрестности Екатеринбурга и Полевского",
-            image: "day-06.jpg",
-            quote: "Серебряное копытце — не простой зверь, а волшебный, он копытцем выбивает камни с самоцветами...",
-            fact: "Эта зимняя сказка идеально передаёт дух уральской зимы и веру в чудо, которое живёт в каждом человеке.",
-            question: "Какой минерал с голубовато-зелёным отливом, согласно сказу, выбивал из камня волшебный козлик?"
-        },
-        {
-            day: 7,
-            title: "Голос уральских недр",
-            author: "П. П. Бажов",
-            work: "Цикл «Малахитовая шкатулка»",
-            location: "Горнозаводской Урал",
-            image: "day-07.jpg",
-            quote: "В каждом камне своя история, в каждой горе своя тайна...",
-            fact: "Бажов собирал уральские легенды и предания более 20 лет, создав уникальный литературный мир.",
-            question: "Как звали старого рабочего-старателя, который был главным рассказчиком и источником большинства сказов Бажова?"
-        },
-        {
-            day: 8,
-            title: "Демидовская империя",
-            author: "Д. Н. Мамин-Сибиряк",
-            work: "«Горное гнездо»",
-            location: "Невьянск и Нижний Тагил (владения Демидовых)",
-            image: "day-08.jpg",
-            quote: "Демидовы — это целая эпоха в истории Урала, эпоха железа и огня...",
-            fact: "Демидовы владели Нижнетагильским округом более 150 лет и создали одну из крупнейших промышленных империй России.",
-            question: "Какая знаменитая наклонная башня на Урале, построенная по заказу Демидовых, имеет свои музыкальные куранты?"
-        },
-        {
-            day: 9,
-            title: "Владычица медных недр",
-            author: "П. П. Бажов",
-            work: "«Хозяйка Медной горы»",
-            location: "Гумёшевский рудник, окрестности Полевского",
-            image: "day-09.jpg",
-            quote: "Хозяйка Медной горы — не злая и не добрая, а справедливая. Кому по праву — тому и поможет.",
-            fact: "Образ Хозяйки объединяет в себе несколько уральских легенд о духах гор. Она является лишь тем, кто уважает труд.",
-            question: "Какой минерал зелёного цвета, по преданию, был любимым камнем Хозяйки Медной горы?"
-        },
-        {
-            day: 10,
-            title: "Золотая лихорадка",
-            author: "П. П. Бажов",
-            work: "«Огневушка-поскакушка»",
-            location: "Уральские золотые прииски",
-            image: "day-10.jpg",
-            quote: "Где Огневушка пляшет, там и золото лежит...",
-            fact: "Сказ основан на реальных поверьях старателей, которые верили, что золото может являться в образе маленькой пляшущей девчурки.",
-            question: "Какое драгоценное ископаемое искал старатель в этом сказе, следуя за пляшущей девчуркой?"
-        },
-        {
-            day: 11,
-            title: "Хранители тайны",
-            author: "П. П. Бажов",
-            work: "«Великий полоз»",
-            location: "Южный Урал и Оренбургские степи (деревня Полуденка)",
-            image: "day-11.jpg",
-            quote: "Великий полоз — змей большой, золотой, головой с бугор, а хвостом всю землю держит.",
-            fact: "Легенды о Великом полозе встречаются у многих народов Урала и Поволжья — он считался хозяином золотых жил.",
-            question: "Согласно уральским преданиям, куда уходил Великий Полоз зимовать, чтобы весной снова вернуться на горы?"
-        },      
-        {
-            day: 12,
-            title: "Тагильский поднос",
-            author: "Народные предания и краеведение.",
-            work: "Легенды о лаковой росписи",
-            location: "Нижний Тагил",
-            image: "day-12.jpg",
-            quote: "Тагильский поднос — это не просто железо, это душа мастера, положенная на огонь...",
-            fact: "Тагильский лаковый поднос — бренд, известный во всём мире. Его техника передавалась из поколения в поколение.",
-            question: "Какой главный мотив росписи сделал тагильские подносы знаменитыми на весь мир?"
-        },
-        {
-            day: 13,
-            title: "Каменный пояс Земли Русской",
-            author: "Исторические предания.",
-            work: "География и история Урала",
-            location: "Уральские горы (от Карского моря до степей)",
-            image: "day-13.jpg",
-            quote: "Горы — это книга, которую природа писала миллионы лет, а человек учится её читать.",
-            fact: "Уральские горы — одни из самых старых на планете, их возраст более 300 миллионов лет.",
-            question: "Какая вершина считается самой высокой точкой Уральских гор, венчающей этот древний «каменный пояс»?"
-        },
-        {
-            day: 14,
-            title: "Граница двух частей света",
-            author: "В. Н. Татищев",
-            work: "«Труды по географии России»",
-            location: "Перевал Уралтау / гора Берёзовая",
-            image: "day-14.jpg",
-            quote: "Здесь сходятся две стороны света, и каждая смотрит на другую своими глазами...",
-            fact: "Именно на Урале проходит условная граница между Европой и Азией, установленная ещё в XVIII веке.",
-            question: "По какому естественному природному признаку (хребту, реке или равнине) Татищев предложил провести границу между двумя частями света?"
-        },
-        {
-            day: 15,
-            title: "Северный край",
-            author: "О. Е. Куваев",
-            work: "«Территория»",
-            location: "Полярный и Приполярный Урал",
-            image: "day-15.jpg",
-            quote: "Территория — это не просто земля, это характер, закалённый морозом и ветром...",
-            fact: "Роман Куваева стал гимном геологам-первопроходцам, осваивавшим северные просторы в середине XX века.",
-            question: "Какой ценный металл искали геологи-первопроходцы в романе «Территория» на берегах северных рек?"
-        },
-        {
-            day: 16,
-            title: "Башкирский Урал",
-            author: "С. Т. Аксаков",
-            work: "«Детские годы Багрова-внука»",
-            location: "Оренбургская губерния, Южный Урал",
-            image: "day-16.jpg",
-            quote: "Уральские горы — это колыбель моей памяти, где каждый камень дышит историей...",
-            fact: "Аксаков провёл детство в уральских имениях, и эти места стали фоном его лучших автобиографических произведений.",
-            question: "Какое увлечение главного героя (и самого автора) стало центральным в повести и принесло ему литературную славу?"
-        },
-        {
-            day: 17,
-            title: "Уральские страницы",
-            author: "А. С. Пушкин",
-            work: "«Капитанская дочка»",
-            location: "Оренбург, Уральские крепости",
-            image: "day-17.jpg",
-            quote: "Оренбург — ворота в Азию, а Урал — опора всей России...",
-            fact: "Пушкин собирал материалы о Пугачёвском восстании, лично путешествуя по уральским землям и крепостям.",
-            question: "Как называлась реальная крепость Оренбургской линии, которая послужила историческим прототипом для Белогорской крепости в романе?"
-        },
-        {
-            day: 18,
-            title: "Сибирский тракт",
-            author: "Ф. М. Достоевский",
-            work: "«Записки из Мёртвого дома»",
-            location: "Большой Сибирский тракт (Екатеринбург — Тюмень)",
-            image: "day-18.jpg",
-            quote: "Сибирский тракт — это артерия, по которой текла история России более двух веков...",
-            fact: "По этому тракту в Сибирь отправлялись и каторжане, и купцы, и переселенцы.",
-            question: "В каком сибирском городе, конечной точке этого этапа пути, Ф. М. Достоевский отбывал каторгу и где разворачивается действие его повести?"
-        },
-        {
-            day: 19,
-            title: "Уральские самоцветы",
-            author: "Народные предания.",
-            work: "Легенды о Мурзинке",
-            location: "Село Мурзинка, Свердловская область",
-            image: "day-19.jpg",
-            quote: "Мурзинка — село, где каждый камень в земле — самоцвет, а каждый житель — немного волшебник...",
-            fact: "Мурзинка известна как «самоцветная столица Урала» — здесь добывают топазы, изумруды, аметисты.",
-            question: "Какой знаменитый зелёный драгоценный камень был впервые найден на Урале именно в этих краях?"
-        },
-        {
-            day: 20,
-            title: "Зимняя сказка Урала",
-            author: "П. П. Бажов",
-            work: "«Про Великого Полоза и его дочерей...»",
-            location: "Уральские леса зимой",
-            image: "day-20.jpg",
-            quote: "Зимой Урал особенно щедр на чудеса: снег искрится, как самоцветы, а в лесу слышны голоса духов...",
-            fact: "Зимние сказы Бажова — самые волшебные, в них природа и магия сливаются воедино.",
-            question: "Как звали дочь Великого Полоза с волосами цвета расплавленного золота?"
-        },
-        {
-            day: 21,
-            title: "Рождество на заводах",
-            author: "Д. Н. Мамин-Сибиряк",
-            work: "«Ёлка» и другие рождественские рассказы",
-            location: "Уральские заводы, конец XIX века",
-            image: "day-21.jpg",
-            quote: "На уральских заводах Рождество — это не только праздник, но и день, когда завод замирает и отдыхает...",
-            fact: "Мамин-Сибиряк написал несколько трогательных рождественских рассказов о жизни уральских рабочих.",
-            question: "Как звали маленькую девочку из бедной семьи, ставшую главной героиней рождественского рассказа Мамина-Сибиряка «Ёлка»?"
-        },
-        {
-            day: 22,
-            title: "Новогодние огни Тагила",
-            author: "В. Г. Агатов и современные поэты.",
-            work: "Стихи и песни о зимнем Тагиле",
-            location: "Нижний Тагил, набережная Tagil-City",
-            image: "day-22.jpg",
-            quote: "Тагил зимой — это огни на снегу, отражение пруда и запах мандаринов в морозном воздухе...",
-            fact: "Современный Нижний Тагил славится своей новогодней иллюминацией на набережной Нижнетагильского пруда.",
-            question: "Какой знаменитый уральский поэт-песенник, автор слов «Тёмная ночь», родился и вырос в Нижнем Тагиле?"
-        },
-        {
-            day: 23,
-            title: "Легенда о новогоднем чуде",
-            author: "Уральские народные предания.",
-            work: "Сказ о том, как на Урале Новый год встречали",
-            location: "Уральские деревни, конец XIX — начало XX века",
-            image: "day-23.jpg",
-            quote: "На Урале верили: если в новогоднюю ночь услышать, как говорят между собой камни и деревья, год будет счастливым...",
-            fact: "У старообрядцев Урала сохранились уникальные рождественские и новогодние обряды, не дошедшие до других регионов.",
-            question: "Какой минерал или камень уральцы традиционно дарили друг другу на Новый год как символ счастья и здоровья?"
-        },
-        {
-            day: 24,
-            title: "Урал — опорный край державы",
-            author: "А. Т. Твардовский",
-            work: "Стихотворение «За далью — даль»",
-            location: "Весь Урал: от Оренбурга до Полярного круга",
-            image: "day-24.jpg",
-            quote: "Урал — опорный край державы, Её добытчик и кузнец...",
-            fact: "Урал объединяет в себе литературу, историю, природу и промышленность — всё, чем живёт Россия.",
-            question: "        {
-            day: 24,
-            title: "Урал — опорный край державы",
-            author: "А. Т. Твардовский",
-            work: "Поэма «За далью — даль»",
-            location: "Весь Урал: от предгорий до Полярного круга",
-            image: "day-24.jpg",
-            quote: "Урал — опорный край державы, Её добытчик и кузнец...",
-            fact: "Эти строки, написанные в 1950-е годы, стали самым точным и емким определением роли Урала в истории и экономике всей страны.",
-            question: "Какую великую реку пересекает поезд в поэме, символизируя въезд на уральскую землю и встречу с «опорным краем»?"
-        },"
-        }
-    ];
+    <!-- Модальное окно диплома -->
+    <div id="diplomaModal" class="modal">
+        <div class="modal-content diploma-content">
+            <span class="close" onclick="closeDiploma()" style="color: #b8860b;">&times;</span>
+            <div class="diploma-seal">🏆</div>
+            <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
+            <p style="margin-top: 20px;">Настоящий сертификат подтверждает, что</p>
+            <p style="font-size: 1.4em; font-weight: bold; margin: 10px 0; color: #b8860b;">Любознательный читатель</p>
+            <p>успешно изучил <strong id="diplomaCount">0</strong> из 24 тайн</p>
+            <p style="font-style: italic; margin-top: 20px;">адвент-календаря «Уральский литературный меридиан»</p>
+            <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.7;" id="diplomaDate"></p>
+            <p style="margin-top: 10px; font-size: 0.9em; font-weight: bold;">МБУК «Центральная городская библиотека» г. Нижний Тагил</p>
+        </div>
+    </div>
 
-    // Дальше код генерации сетки и модалок остаётся БЕЗ ИЗМЕНЕНИЙ (как в предыдущем сообщении)
-    const calendarGrid = document.getElementById('calendarGrid');
-    for (let i = 1; i <= 24; i++) {
-        const dayData = days.find(d => d.day === i) || {
-            day: i,
-            title: `День ${i}`,
-            author: "Скоро...",
-            work: "",
-            location: "",
-            image: "",
-            quote: "Контент в разработке...",
-            fact: "",
-            question: ""
-        };
+    <script>
+        // ВАЖНО: Установите false перед публикацией на конкурс, чтобы включить реальную проверку дат!
+        // Пока стоит true, все дни открыты для вашего тестирования.
+        const DEBUG_MODE = true; 
 
-        const dayBox = document.createElement('div');
-        dayBox.className = 'day-box';
-        dayBox.style.animationDelay = `${i * 0.08}s`;
-        dayBox.onclick = (e) => {
-            createParticles(e, dayBox);
-            openModal(dayData);
-        };
-        dayBox.onmouseenter = (e) => createParticles(e, dayBox);
-        
-        dayBox.innerHTML = `
-            <div class="day-number">${i}</div>
-            <div class="day-title">${dayData.title}</div>
-        `;
-        calendarGrid.appendChild(dayBox);
-    }
+        const openedDays = new Set();
 
-    function createParticles(event, element) {
-        const rect = element.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
+        const days = [
+            { day: 1, title: "Философия уральского дела", author: "Д. Н. Мамин-Сибиряк", work: "«Приваловские миллионы»", location: "Вымышленный город Нарицк (реальный прототип — Екатеринбург)", image: "day-01.jpg", audio: "day-01.mp3", quote: "Завод жил своей особенной, замкнутой жизнью, и эта жизнь была полна своих маленьких радостей и больших горестей.", fact: "Мамин-Сибиряк первым в русской литературе сделал уральский завод не просто фоном, а живым организмом со своим характером и ритмом.", question: "Как звали главного героя романа, молодого наследника, который пытается навести порядок на доставшемся ему предприятии?" },
+            { day: 2, title: "Тайна Сысертских гор", author: "П. П. Бажов", work: "«Каменный цветок»", location: "г. Сысерть, окрестные горы", image: "day-02.jpg", quote: "Тут, вишь, какая штука: камень он хоть и твердый, а тоже жить хочет. Только жизнь у него своя, каменная...", fact: "Реальные прототипы бажовских мест легко узнать: это окрестности Сысерти, где писатель жил и работал в молодости.", question: "Из какого именно уральского минерала, добываемого в Гумёшевском руднике, Данила пытался воссоздать красоту живого растения?" },
+            { day: 3, title: "Малахитовое сердце Урала", author: "П. П. Бажов", work: "«Малахитовая шкатулка»", location: "г. Полевской, Гумёшевский рудник", image: "day-03.jpg", quote: "Малахит-то наш не простой камень, он с нутром, с душой. Как посветишь на него, так он и играет, будто живой.", fact: "Гумёшевский рудник называют «малахитовой кладовой Урала». Отсюда камень везли для знаменитых изделий уральских камнерезов.", question: "Какой знаменитый петербургский музей украшен малахитовыми колоннами и «вазой-торшером» из уральского камня?" },
+            { day: 4, title: "Нижний Тагил: город с характером", author: "Д. Н. Мамин-Сибиряк", work: "Очерки об Урале", location: "Нижний Тагил, Лисья гора", image: "day-04.jpg", quote: "Настоящий уральский город, с душой и характером...", fact: "Тагильский металл использовался для строительства Эйфелевой башни в Париже и Статуи Свободы в Нью-Йорке.", question: "Какое изобретение крепостных мастеров Ефима и Мирона Черепановых прославило Нижний Тагил на весь мир?" },
+            { day: 5, title: "Река, текущая сквозь Урал", author: "Л. Юзефович", work: "«Зимний путь»", location: "Река Чусовая", image: "day-05.jpg", quote: "Чусовая – единственная в мире река, которая течет не с Урала, а сквозь Урал, прорезая его с востока на запад.", fact: "На берегах Чусовой находится более 120 каменных бойцов (скал), многие из которых имеют литературные названия.", question: "Почему скалы на Чусовой называют «бойцами» и какую опасность они представляли для барок при сплаве?" },
+            { day: 6, title: "Серебряное копытце", author: "П. П. Бажов", work: "«Серебряное копытце»", location: "Окрестности Екатеринбурга и Полевского", image: "day-06.jpg", quote: "Серебряное копытце — не простой зверь, а волшебный, он копытцем выбивает камни с самоцветами...", fact: "Эта зимняя сказка идеально передаёт дух уральской зимы и веру в чудо, которое живёт в каждом человеке.", question: "Какой минерал с голубовато-зелёным отливом, согласно сказу, выбивал из камня волшебный козлик?" },
+            { day: 7, title: "Голос уральских недр", author: "П. П. Бажов", work: "Цикл «Малахитовая шкатулка»", location: "Горнозаводской Урал", image: "day-07.jpg", quote: "В каждом камне своя история, в каждой горе своя тайна...", fact: "Бажов собирал уральские легенды и предания более 20 лет, создав уникальный литературный мир.", question: "Как звали старого рабочего-старателя, который был главным рассказчиком и источником большинства сказов Бажова?" },
+            { day: 8, title: "Демидовская империя", author: "Д. Н. Мамин-Сибиряк", work: "«Горное гнездо»", location: "Невьянск и Нижний Тагил (владения Демидовых)", image: "day-08.jpg", quote: "Демидовы — это целая эпоха в истории Урала, эпоха железа и огня...", fact: "Демидовы владели Нижнетагильским округом более 150 лет и создали одну из крупнейших промышленных империй России.", question: "Какая знаменитая наклонная башня на Урале, построенная по заказу Демидовых, имеет свои музыкальные куранты?" },
+            { day: 9, title: "Владычица медных недр", author: "П. П. Бажов", work: "«Хозяйка Медной горы»", location: "Гумёшевский рудник, окрестности Полевского", image: "day-09.jpg", quote: "Хозяйка Медной горы — не злая и не добрая, а справедливая. Кому по праву — тому и поможет.", fact: "Образ Хозяйки объединяет в себе несколько уральских легенд о духах гор. Она является лишь тем, кто уважает труд.", question: "Какой минерал зелёного цвета, по преданию, был любимым камнем Хозяйки Медной горы?" },
+            { day: 10, title: "Золотая лихорадка", author: "П. П. Бажов", work: "«Огневушка-поскакушка»", location: "Уральские золотые прииски", image: "day-10.jpg", quote: "Где Огневушка пляшет, там и золото лежит...", fact: "Сказ основан на реальных поверьях старателей, которые верили, что золото может являться в образе маленькой пляшущей девчурки.", question: "Какое драгоценное ископаемое искал старатель в этом сказе, следуя за пляшущей девчуркой?" },
+            { day: 11, title: "Хранители тайны", author: "П. П. Бажов", work: "«Великий полоз»", location: "Южный Урал и Оренбургские степи (деревня Полуденка)", image: "day-11.jpg", quote: "Великий полоз — змей большой, золотой, головой с бугор, а хвостом всю землю держит.", fact: "Легенды о Великом полозе встречаются у многих народов Урала и Поволжья — он считался хозяином золотых жил.", question: "Согласно уральским преданиям, куда уходил Великий Полоз зимовать, чтобы весной снова вернуться на горы?" },
+            { day: 12, title: "Тагильский поднос", author: "Народные предания и краеведение", work: "Легенды о лаковой росписи", location: "Нижний Тагил", image: "day-12.jpg", quote: "Тагильский поднос — это не просто железо, это душа мастера, положенная на огонь...", fact: "Тагильский лаковый поднос — бренд, известный во всём мире. Его техника передавалась из поколения в поколение.", question: "Какой главный мотив росписи сделал тагильские подносы знаменитыми на весь мир?" },
+            { day: 13, title: "Каменный пояс Земли Русской", author: "Исторические предания", work: "География и история Урала", location: "Уральские горы (от Карского моря до степей)", image: "day-13.jpg", quote: "Горы — это книга, которую природа писала миллионы лет, а человек учится её читать.", fact: "Уральские горы — одни из самых старых на планете, их возраст более 300 миллионов лет.", question: "Какая вершина считается самой высокой точкой Уральских гор, венчающей этот древний «каменный пояс»?" },
+            { day: 14, title: "Граница двух частей света", author: "В. Н. Татищев", work: "«Труды по географии России»", location: "Перевал Уралтау / гора Берёзовая", image: "day-14.jpg", quote: "Здесь сходятся две стороны света, и каждая смотрит на другую своими глазами...", fact: "Именно на Урале проходит условная граница между Европой и Азией, установленная ещё в XVIII веке.", question: "По какому естественному природному признаку (хребту, реке или равнине) Татищев предложил провести границу между двумя частями света?" },
+            { day: 15, title: "Северный край", author: "О. Е. Куваев", work: "«Территория»", location: "Полярный и Приполярный Урал", image: "day-15.jpg", quote: "Территория — это не просто земля, это характер, закалённый морозом и ветром...", fact: "Роман Куваева стал гимном геологам-первопроходцам, осваивавшим северные просторы в середине XX века.", question: "Какой ценный металл искали геологи-первопроходцы в романе «Территория» на берегах северных рек?" },
+            { day: 16, title: "Башкирский Урал", author: "С. Т. Аксаков", work: "«Детские годы Багрова-внука»", location: "Оренбургская губерния, Южный Урал", image: "day-16.jpg", quote: "Уральские горы — это колыбель моей памяти, где каждый камень дышит историей...", fact: "Аксаков провёл детство в уральских имениях, и эти места стали фоном его лучших автобиографических произведений.", question: "Какое увлечение главного героя (и самого автора) стало центральным в повести и принесло ему литературную славу?" },
+            { day: 17, title: "Уральские страницы", author: "А. С. Пушкин", work: "«Капитанская дочка»", location: "Оренбург, Уральские крепости", image: "day-17.jpg", quote: "Оренбург — ворота в Азию, а Урал — опора всей России...", fact: "Пушкин собирал материалы о Пугачёвском восстании, лично путешествуя по уральским землям и крепостям.", question: "Как называлась реальная крепость Оренбургской линии, которая послужила историческим прототипом для Белогорской крепости в романе?" },
+            { day: 18, title: "Сибирский тракт", author: "Ф. М. Достоевский", work: "«Записки из Мёртвого дома»", location: "Большой Сибирский тракт (Екатеринбург — Омск)", image: "day-18.jpg", quote: "Сибирский тракт — это артерия, по которой текла история России более двух веков...", fact: "По этому тракту в Сибирь отправлялись и каторжане, и купцы, и переселенцы.", question: "В каком сибирском городе, конечной точке этого этапа пути, Ф. М. Достоевский отбывал каторгу и где разворачивается действие его повести?" },
+            { day: 19, title: "Уральские самоцветы", author: "Народные предания", work: "Легенды о Мурзинке", location: "Село Мурзинка, Свердловская область", image: "day-19.jpg", quote: "Мурзинка — село, где каждый камень в земле — самоцвет, а каждый житель — немного волшебник...", fact: "Мурзинка известна как «самоцветная столица Урала» — здесь добывают топазы, изумруды, аметисты.", question: "Какой знаменитый зелёный драгоценный камень был впервые найден на Урале именно в этих краях?" },
+            { day: 20, title: "Зимняя сказка Урала", author: "П. П. Бажов", work: "«Про Великого Полоза и его дочерей...»", location: "Уральские леса зимой", image: "day-20.jpg", quote: "Зимой Урал особенно щедр на чудеса: снег искрится, как самоцветы, а в лесу слышны голоса духов...", fact: "Зимние сказы Бажова — самые волшебные, в них природа и магия сливаются воедино.", question: "Как звали дочь Великого Полоза с волосами цвета расплавленного золота?" },
+            { day: 21, title: "Рождество на заводах", author: "Д. Н. Мамин-Сибиряк", work: "«Ёлка» и другие рождественские рассказы", location: "Уральские заводы, конец XIX века", image: "day-21.jpg", quote: "На уральских заводах Рождество — это не только праздник, но и день, когда завод замирает и отдыхает...", fact: "Мамин-Сибиряк написал несколько трогательных рождественских рассказов о жизни уральских рабочих.", question: "Как звали маленькую девочку из бедной семьи, ставшую главной героиней рождественского рассказа Мамина-Сибиряка «Ёлка»?" },
+            { day: 22, title: "Новогодние огни Тагила", author: "В. Г. Агатов и современные поэты", work: "Стихи и песни о зимнем Тагиле", location: "Нижний Тагил, Театральная площадь", image: "day-22.jpg", quote: "Тагил зимой — это огни на снегу, отражение пруда и запах мандаринов в морозном воздухе...", fact: "Современный Нижний Тагил славится своей новогодней иллюминацией, создающей неповторимую атмосферу праздника.", question: "Какой знаменитый уральский поэт-песенник, автор слов «Тёмная ночь», родился и вырос в Нижнем Тагиле?" },
+            { day: 23, title: "Легенда о новогоднем чуде", author: "Уральские народные предания", work: "Сказ о том, как на Урале Новый год встречали", location: "Уральские деревни, конец XIX — начало XX века", image: "day-23.jpg", quote: "На Урале верили: если в новогоднюю ночь услышать, как говорят между собой камни и деревья, год будет счастливым...", fact: "У старообрядцев Урала сохранились уникальные рождественские и новогодние обряды, не дошедшие до других регионов.", question: "Какой минерал или камень уральцы традиционно дарили друг другу на Новый год как символ счастья и здоровья?" },
+            { day: 24, title: "Урал — опорный край державы", author: "А. Т. Твардовский", work: "Поэма «За далью — даль»", location: "Весь Урал: от предгорий до Полярного круга", image: "day-24.jpg", quote: "Урал — опорный край державы, Её добытчик и кузнец...", fact: "Эти строки, написанные в 1950-е годы, стали самым точным и емким определением роли Урала в истории и экономике всей страны.", question: "Какую великую реку пересекает поезд в поэме, символизируя въезд на уральскую землю и встречу с «опорным краем»?" }
+        ];
 
-        for (let i = 0; i < 10; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
+        const calendarGrid = document.getElementById('calendarGrid');
+        const today = new Date();
+        const currentDay = today.getDate();
+        const isDecember = today.getMonth() === 11; // 11 = Декабрь
+
+        for (let i = 1; i <= 24; i++) {
+            const dayData = days.find(d => d.day === i) || { day: i, title: `День ${i}`, author: "Скоро...", work: "", location: "", image: "", quote: "Контент в разработке...", fact: "", question: "" };
             
-            const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
-            const distance = 40 + Math.random() * 40;
-            particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-            particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+            const dayBox = document.createElement('div');
+            dayBox.className = 'day-box';
+            dayBox.style.animationDelay = `${i * 0.08}s`;
             
-            element.appendChild(particle);
-            setTimeout(() => particle.remove(), 1200);
+            // Логика блокировки дат
+            const isLocked = !DEBUG_MODE && isDecember && i > currentDay;
+            if (isLocked) {
+                dayBox.classList.add('locked');
+                dayBox.innerHTML = `<div class="lock-icon">🔒</div><div class="day-number">${i}</div><div class="day-title">Откроется ${i} декабря</div>`;
+                dayBox.onclick = (e) => {
+                    e.stopPropagation();
+                    alert(`Эта тайна откроется только ${i} декабря! Заглядывать раньше времени нельзя 😉`);
+                };
+            } else {
+                dayBox.onclick = (e) => {
+                    createParticles(e, dayBox);
+                    openModal(dayData);
+                };
+                dayBox.onmouseenter = (e) => createParticles(e, dayBox);
+                dayBox.innerHTML = `<div class="day-number">${i}</div><div class="day-title">${dayData.title}</div>`;
+            }
+            calendarGrid.appendChild(dayBox);
         }
-    }
 
-    function openModal(data) {
-        const modal = document.getElementById('modal');
-        const modalBody = document.getElementById('modalBody');
-        
-        const imageHtml = data.image 
-            ? `<img src="${data.image}" alt="${data.title}" class="modal-image" onerror="this.style.display='none'">`
-            : '';
-        
-        modalBody.innerHTML = `
-            ${imageHtml}
-            <h2>День ${data.day}: ${data.title}</h2>
-            <h3>📚 ${data.author} ${data.work}</h3>
-            <p><strong>📍 Локация:</strong> ${data.location}</p>
-            <div class="quote">"${data.quote}"</div>
-            <h3>💡 Интересный факт:</h3>
-            <p>${data.fact}</p>
-            <div class="question">
-                <strong>❓ Вопрос для читателя:</strong><br>
-                ${data.question}
-            </div>
-        `;
-        
-        modal.style.display = 'block';
-    }
+        function createParticles(event, element) {
+            const rect = element.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
+                const distance = 40 + Math.random() * 40;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                element.appendChild(particle);
+                setTimeout(() => particle.remove(), 1200);
+            }
+        }
 
-    function closeModal() {
-        document.getElementById('modal').style.display = 'none';
-    }
+        function openModal(data) {
+            openedDays.add(data.day);
+            document.getElementById('openCounter').textContent = `Открыто тайн: ${openedDays.size} из 24`;
 
-    window.onclick = function(event) {
-        const modal = document.getElementById('modal');
-        if (event.target == modal) closeModal();
-    }
-</script>
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modalBody');
+            
+            const imageHtml = data.image ? `<img src="${data.image}" alt="${data.title}" class="modal-image" onerror="this.style.display='none'">` : '';
+            
+            const audioHtml = data.audio ? `
+                <div class="audio-btn">
+                    <span>🎧 Послушать цитату:</span>
+                    <audio controls src="${data.audio}"></audio>
+                </div>` : '';
+            
+            modalBody.innerHTML = `
+                ${imageHtml}
+                <h2>День ${data.day}: ${data.title}</h2>
+                <h3>📚 ${data.author} ${data.work}</h3>
+                <p><strong>📍 Локация:</strong> ${data.location}</p>
+                <div class="quote">"${data.quote}"</div>
+                ${audioHtml}
+                <h3>💡 Интересный факт:</h3>
+                <p>${data.fact}</p>
+                <div class="question">
+                    <strong>❓ Вопрос для читателя:</strong><br>
+                    ${data.question}
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        function showDiploma() {
+            document.getElementById('diplomaCount').textContent = openedDays.size;
+            document.getElementById('diplomaDate').textContent = `Дата получения: ${today.toLocaleDateString('ru-RU')}`;
+            document.getElementById('diplomaModal').style.display = 'block';
+        }
+
+        function closeDiploma() { document.getElementById('diplomaModal').style.display = 'none'; }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) closeModal();
+            if (event.target == document.getElementById('diplomaModal')) closeDiploma();
+        }
+    </script>
 </body>
 </html>
