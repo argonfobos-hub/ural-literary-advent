@@ -13,51 +13,67 @@
 
         body {
             font-family: 'Georgia', serif;
-            /* Бутылочно-зелёный базовый + туманности */
+            /* Глубокий бутылочно-зелёный фон */
             background-color: #0a2e22;
-            background-image: 
-                radial-gradient(ellipse 600px 400px at 15% 20%, rgba(74, 140, 95, 0.15) 0%, transparent 70%),
-                radial-gradient(ellipse 500px 500px at 85% 30%, rgba(45, 120, 80, 0.12) 0%, transparent 70%),
-                radial-gradient(ellipse 700px 400px at 50% 80%, rgba(74, 140, 95, 0.13) 0%, transparent 70%),
-                radial-gradient(ellipse 400px 600px at 20% 70%, rgba(30, 90, 60, 0.14) 0%, transparent 70%),
-                radial-gradient(ellipse 500px 300px at 80% 85%, rgba(60, 130, 85, 0.11) 0%, transparent 70%);
-            background-size: 100% 100%;
             min-height: 100vh;
-            padding: 0;
             color: #f4e4c1;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Плавно дрейфующие туманности */
-        body::before {
-            content: '';
+        /* --- ТУМАННОСТИ И ПОДСВЕТКИ (гарантированно видны) --- */
+        .fog-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: 
-                radial-gradient(ellipse 500px 300px at 30% 40%, rgba(100, 160, 110, 0.08) 0%, transparent 70%),
-                radial-gradient(ellipse 400px 400px at 70% 60%, rgba(80, 150, 100, 0.07) 0%, transparent 70%);
-            animation: fogDrift 45s ease-in-out infinite;
             pointer-events: none;
             z-index: 0;
+            overflow: hidden;
         }
 
-        @keyframes fogDrift {
-            0%, 100% { 
-                transform: translate(0, 0) scale(1);
-                opacity: 0.7;
-            }
-            33% { 
-                transform: translate(50px, -30px) scale(1.1);
-                opacity: 1;
-            }
-            66% { 
-                transform: translate(-40px, 40px) scale(0.95);
-                opacity: 0.8;
-            }
+        .fog-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px); /* Сильное размытие для эффекта туманности */
+            opacity: 0.35; /* Достаточно ярко, чтобы видеть на тёмном фоне */
+            animation: fogFloat 35s ease-in-out infinite alternate;
+        }
+
+        .fog-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(90, 180, 120, 0.6), transparent 70%);
+            top: 5%;
+            left: 5%;
+            animation-duration: 40s;
+        }
+
+        .fog-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(70, 160, 100, 0.5), transparent 70%);
+            bottom: 15%;
+            right: 10%;
+            animation-duration: 45s;
+            animation-delay: -15s;
+        }
+
+        .fog-3 {
+            width: 700px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(110, 190, 130, 0.4), transparent 70%);
+            top: 45%;
+            left: 35%;
+            animation-duration: 50s;
+            animation-delay: -25s;
+        }
+
+        @keyframes fogFloat {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            50% { transform: translate(50px, -40px) scale(1.15); opacity: 0.45; }
+            100% { transform: translate(-40px, 50px) scale(0.95); opacity: 0.3; }
         }
 
         .container {
@@ -68,25 +84,26 @@
             padding: 0 20px;
         }
 
-        /* ШАПКА — прозрачная, без рамки */
+        /* --- ШАПКА --- */
         header {
             text-align: center;
             padding: 50px 20px 30px;
             background: transparent;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
 
         .library-name {
-            font-size: 0.9em;
-            letter-spacing: 3px;
+            font-size: 0.85em;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            color: rgba(244, 228, 193, 0.7);
-            margin-bottom: 20px;
+            color: rgba(244, 228, 193, 0.75);
+            margin-bottom: 25px;
             font-weight: normal;
         }
 
         h1 {
-            font-size: 3em;
+            font-size: 2.8em;
+            text-transform: uppercase; /* ВСЕ ЗАГЛАВНЫЕ */
             background: linear-gradient(
                 90deg, 
                 #b8860b 0%, 
@@ -104,6 +121,7 @@
             margin-bottom: 15px;
             line-height: 1.2;
             font-weight: normal;
+            letter-spacing: 1px;
         }
 
         @keyframes goldFlow {
@@ -112,20 +130,20 @@
         }
 
         .subtitle {
-            font-size: 1.1em;
-            color: rgba(244, 228, 193, 0.85);
+            font-size: 1.15em;
+            color: rgba(244, 228, 193, 0.9);
             font-style: italic;
             letter-spacing: 1px;
         }
 
-        /* Разделитель */
         .divider {
-            width: 200px;
+            width: 180px;
             height: 1px;
             background: linear-gradient(90deg, transparent, #d4af37, transparent);
-            margin: 20px auto;
+            margin: 25px auto;
         }
 
+        /* --- КАЛЕНДАРЬ --- */
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -207,7 +225,7 @@
             line-height: 1.3;
         }
 
-        /* Искры — крупные и яркие */
+        /* --- ИСКРЫ --- */
         .particle {
             position: absolute;
             width: 6px;
@@ -220,17 +238,11 @@
         }
 
         @keyframes particleFloat {
-            0% {
-                opacity: 1;
-                transform: translate(0, 0) scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(var(--tx), var(--ty)) scale(0.3);
-            }
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); }
         }
 
-        /* МОДАЛЬНОЕ ОКНО */
+        /* --- МОДАЛЬНОЕ ОКНО --- */
         .modal {
             display: none;
             position: fixed;
@@ -263,14 +275,8 @@
         }
 
         @keyframes modalOpen {
-            from {
-                transform: scale(0.85);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
 
         .close {
@@ -335,10 +341,10 @@
             border: 1px solid rgba(212, 175, 55, 0.4);
         }
 
-        /* ПОДВАЛ с контактами */
+        /* --- ПОДВАЛ --- */
         footer {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 35px 20px;
             text-align: center;
             border-top: 1px solid rgba(212, 175, 55, 0.3);
             margin-top: 40px;
@@ -349,6 +355,7 @@
             font-size: 1.1em;
             margin-bottom: 12px;
             letter-spacing: 1px;
+            font-weight: bold;
         }
 
         .footer-contacts {
@@ -360,34 +367,33 @@
         .footer-contacts a {
             color: #ffd700;
             text-decoration: none;
+            transition: color 0.3s;
         }
 
         .footer-contacts a:hover {
+            color: #fff8dc;
             text-decoration: underline;
         }
 
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-            .calendar-grid {
-                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-                gap: 15px;
-            }
-            .day-number {
-                font-size: 2.2em;
-            }
-            .modal-content {
-                padding: 25px;
-                margin: 20px auto;
-            }
+            h1 { font-size: 1.8em; }
+            .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
+            .day-number { font-size: 2.2em; }
+            .modal-content { padding: 25px; margin: 20px auto; }
         }
     </style>
 </head>
 <body>
+    <!-- Туманности на фоне -->
+    <div class="fog-container">
+        <div class="fog-light fog-1"></div>
+        <div class="fog-light fog-2"></div>
+        <div class="fog-light fog-3"></div>
+    </div>
+
     <div class="container">
         <header>
-            <div class="library-name">Муниципальное бюджетное учреждение культуры</div>
+            <div class="library-name">МБУК «Центральная городская библиотека» г. Нижний Тагил</div>
             <h1>Уральский литературный меридиан</h1>
             <div class="divider"></div>
             <p class="subtitle">Виртуальная выставка к Году географии в России</p>
@@ -397,11 +403,11 @@
     </div>
 
     <footer>
-        <div class="footer-title">📚 Библиотека · Нижний Тагил</div>
+        <div class="footer-title">МБУК «Центральная городская библиотека» г. Нижний Тагил</div>
         <div class="footer-contacts">
-            <div>г. Нижний Тагил, Свердловская область</div>
+            <div>Свердловская область, г. Нижний Тагил</div>
             <div>Email: <a href="mailto:chitaemvmeste@mail.ru">chitaemvmeste@mail.ru</a></div>
-            <div style="margin-top: 10px; font-style: italic; opacity: 0.7;">© 2026 · Год географии в России</div>
+            <div style="margin-top: 15px; font-style: italic; opacity: 0.7; font-size: 0.85em;">© 2026 · Год географии в России</div>
         </div>
     </footer>
 
