@@ -188,35 +188,24 @@
         .footer-contacts a:hover { color: #fff8dc; text-decoration: underline; }
         .footer-copyright { margin-top: 20px; font-style: italic; opacity: 0.7; font-size: 0.9em; color: rgba(244, 228, 193, 0.8); }
 
-        /* --- ДИЗАЙНЕРСКИЙ ДИПЛОМ + ВОДЯНОЙ ЗНАК МОНУМЕНТА --- */
+        /* --- ДИЗАЙНЕРСКИЙ ДИПЛОМ С МОНУМЕНТОМ --- */
         .diploma-card {
             background: #fdfbf7; color: #2c1810 !important;
             border: 4px double #d4af37; padding: 40px 30px; text-align: center;
             position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
             font-family: 'Cormorant Garamond', serif;
-            overflow: hidden;
         }
-        /* Монумент-водяной знак по центру диплома */
-        .diploma-watermark {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 55%;
-            max-width: 280px;
-            height: auto;
-            opacity: 0.12;
-            z-index: 0;
-            pointer-events: none;
-        }
-        /* Весь текст и печать поверх водяного знака */
-        .diploma-card > *:not(.diploma-watermark) {
-            position: relative;
-            z-index: 1;
-        }
-        .diploma-card::before { content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid #b8860b; pointer-events: none; z-index: 2; }
+        .diploma-card::before { content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid #b8860b; pointer-events: none; }
         .diploma-card h2 { color: #8b4513 !important; font-size: 2.2em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; -webkit-text-fill-color: #8b4513 !important; text-shadow: none; }
         .diploma-card .subtitle-dip { color: #555 !important; font-size: 1.2em; font-style: italic; margin-bottom: 20px; }
+
+        /* Монумент на дипломе - полноценное изображение сверху */
+        .diploma-monument {
+            width: 180px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+        }
 
         .diploma-name-input {
             font-family: 'Marck Script', cursive; font-size: 3.2em; color: #b8860b !important;
@@ -226,8 +215,8 @@
         .diploma-name-input::placeholder { color: #ccc !important; font-size: 0.45em; font-family: 'Georgia', serif; letter-spacing: 1px; }
 
         .diploma-text { font-size: 1.3em; line-height: 1.6; color: #2c1810 !important; }
-        .diploma-seal { font-size: 4em; margin: 20px 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
-        .diploma-footer { margin-top: 30px; font-size: 1em; color: #555 !important; border-top: 1px solid #d4af37; padding-top: 15px; }
+        .diploma-footer { margin-top: 30px; font-size: 1em; color: #2c1810 !important; border-top: 1px solid #d4af37; padding-top: 15px; }
+        .diploma-footer p { color: #2c1810 !important; }
         .generate-dip-btn { margin-top: 20px; padding: 10px 25px; background: #8b4513; color: #fdfbf7 !important; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; font-family: 'Cormorant Garamond', serif; transition: background 0.3s; }
         .generate-dip-btn:hover { background: #a0522d; }
 
@@ -269,14 +258,13 @@
             .garland { width: 50px; }
         }
 
-        /* --- ПЕЧАТЬ ДИПЛОМА: РОВНО ОДНА СТРАНИЦА --- */
+        /* --- ПЕЧАТЬ ДИПЛОМА --- */
         @page {
             size: A4 portrait;
             margin: 1cm;
         }
 
         @media print {
-            /* Сбрасываем размеры тела, чтобы не было пустых листов */
             html, body {
                 height: auto !important;
                 min-height: 0 !important;
@@ -284,7 +272,6 @@
                 background: #fff !important;
             }
 
-            /* Полностью удаляем из документа всё лишнее */
             .fog-container,
             .garland,
             .container,
@@ -293,7 +280,6 @@
                 display: none !important;
             }
 
-            /* Диплом становится обычным блоком */
             #diplomaModal {
                 display: block !important;
                 position: static !important;
@@ -324,7 +310,6 @@
                 display: none !important;
             }
 
-            /* Сам сертификат — фиксированная ширина, не рвём на страницы */
             .diploma-card {
                 position: static !important;
                 box-shadow: none !important;
@@ -340,16 +325,17 @@
                 print-color-adjust: exact;
             }
 
-            /* Водяной знак пропечатывается */
-            .diploma-watermark {
-                opacity: 0.15 !important;
+            .diploma-monument {
+                width: 150px !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
 
-            /* Текст читаемый на бумаге */
-            .diploma-text { color: #000 !important; }
-            .diploma-footer { color: #333 !important; }
+            .diploma-text,
+            .diploma-footer,
+            .diploma-footer p {
+                color: #000 !important;
+            }
         }
     </style>
 </head>
@@ -437,8 +423,9 @@
         <div class="modal-content" style="max-width: 650px; padding: 20px; background: transparent; border: none; box-shadow: none;">
             <span class="close" onclick="closeDiploma()" style="color: #ffd700; top: 0; right: 0;">&times;</span>
             <div class="diploma-card" id="diplomaCard">
-                <img src="monument.png" alt="" class="diploma-watermark">
-                <div class="diploma-seal">🏅</div>
+                <!-- Монумент на дипломе - полноценное изображение -->
+                <img src="monument.png" alt="" class="diploma-monument">
+                
                 <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
                 <div class="subtitle-dip">Уральский литературный меридиан</div>
 
@@ -460,7 +447,7 @@
     </div>
 
     <script>
-        const DEBUG_MODE = false; // Поменяйте на false перед публикацией!
+        const DEBUG_MODE = false;
 
         let maxOpenedDay = parseInt(localStorage.getItem('uralAdventMaxDay')) || 0;
         if (DEBUG_MODE) maxOpenedDay = 24;
