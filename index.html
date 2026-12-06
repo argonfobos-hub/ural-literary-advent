@@ -29,20 +29,20 @@
 
         /* --- ШАПКА С МОНУМЕНТОМ --- */
         .header-flex {
-    display: flex;
-    align-items: stretch;   /* было center — теперь растягиваем на всю высоту */
-    gap: 30px;
-    padding: 30px 20px 20px;
-    background: transparent;
-}
+            display: flex;
+            align-items: stretch;
+            gap: 30px;
+            padding: 30px 20px 20px;
+            background: transparent;
+        }
 
-       .monument-wrapper {
-    flex-shrink: 0;
-    width: 340px;           /* было 220 — стало крупнее */
-    display: flex;
-    align-items: center;    /* картинка по центру по вертикали */
-    justify-content: center;
-}
+        .monument-wrapper {
+            flex-shrink: 0;
+            width: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
         .monument {
             display: block;
@@ -190,28 +190,51 @@
 
         /* --- ДИЗАЙНЕРСКИЙ ДИПЛОМ --- */
         .diploma-card {
-            background: #fdfbf7; color: #2c1810 !important;
-            border: 4px double #d4af37; padding: 40px 30px; text-align: center;
-            position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            background: #fdfbf7;
+            border: 4px double #d4af37;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
             font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
         }
-        .diploma-card * { color: #2c1810 !important; }
         .diploma-card::before { content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid #b8860b; pointer-events: none; }
-        .diploma-card h2 { color: #8b4513 !important; font-size: 2.2em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; -webkit-text-fill-color: #8b4513 !important; text-shadow: none; }
-        .diploma-card .subtitle-dip { color: #555 !important; font-size: 1.2em; font-style: italic; margin-bottom: 20px; }
+        .diploma-card h2 { color: #8b4513; font-size: 2.2em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; text-shadow: none; }
+        .diploma-card .subtitle-dip { color: #555; font-size: 1.2em; font-style: italic; margin-bottom: 20px; }
         
         .diploma-name-input {
-            font-family: 'Marck Script', cursive; font-size: 3.2em; color: #b8860b !important;
-            text-align: center; background: transparent; border: none; border-bottom: 2px solid #d4af37;
-            width: 90%; margin: 10px auto 25px; display: block; outline: none;
+            font-family: 'Marck Script', cursive;
+            font-size: 3.2em;
+            color: #b8860b;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #d4af37;
+            width: 90%;
+            margin: 10px auto 25px;
+            display: block;
+            outline: none;
         }
-        .diploma-name-input::placeholder { color: #ccc !important; font-size: 0.45em; font-family: 'Georgia', serif; letter-spacing: 1px; }
+        .diploma-name-input::placeholder { color: #ccc; font-size: 0.45em; font-family: 'Georgia', serif; letter-spacing: 1px; }
         
-        .diploma-text { font-size: 1.3em; line-height: 1.6; color: #2c1810 !important; }
+        .diploma-text { font-size: 1.3em; line-height: 1.6; color: #2c1810; }
         .diploma-seal { font-size: 4em; margin: 20px 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
-        .diploma-footer { margin-top: 30px; font-size: 1em; color: #555 !important; border-top: 1px solid #d4af37; padding-top: 15px; }
-        .generate-dip-btn { margin-top: 20px; padding: 10px 25px; background: #8b4513; color: #fdfbf7 !important; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; font-family: 'Cormorant Garamond', serif; transition: background 0.3s; }
+        .diploma-footer { margin-top: 30px; font-size: 1em; color: #555; border-top: 1px solid #d4af37; padding-top: 15px; }
+        .generate-dip-btn { margin-top: 20px; padding: 10px 25px; background: #8b4513; color: #fdfbf7; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; font-family: 'Cormorant Garamond', serif; transition: background 0.3s; }
         .generate-dip-btn:hover { background: #a0522d; }
+
+        /* Монумент на дипломе (полупрозрачный, справа) */
+        .diploma-monument {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 180px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
 
         /* --- НОВОГОДНИЕ ГИРЛЯНДЫ (SVG) --- */
         .garland {
@@ -249,47 +272,7 @@
             .modal-content, .diploma-card { padding: 25px 15px; margin: 20px auto; }
             .diploma-name-input { font-size: 2.2em; }
             .garland { width: 50px; }
-        }
-        
-        /* --- ПЕЧАТЬ ДИПЛОМА (только 1 страница) --- */
-        @page {
-            size: A4 portrait;
-            margin: 1cm;
-        }
-        
-        @media print {
-            body * { visibility: hidden; }
-            #diplomaModal {
-                display: block !important;
-                position: static !important;
-                background: none !important;
-                visibility: visible;
-            }
-            #diplomaModal .modal-content {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                max-width: 100% !important;
-                width: 100% !important;
-                visibility: visible;
-            }
-            .diploma-card, .diploma-card * { visibility: visible; }
-            .diploma-card {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                max-width: 100%;
-                border: 2px solid #000;
-                box-shadow: none;
-                margin: 0;
-                padding: 30px;
-                page-break-inside: avoid;
-                box-sizing: border-box;
-            }
-            .generate-dip-btn, .close { display: none !important; }
+            .diploma-monument { width: 120px; right: 10px; }
         }
     </style>
 </head>
@@ -376,9 +359,12 @@
 
     <!-- Модальное окно диплома -->
     <div id="diplomaModal" class="modal">
-        <div class="modal-content" style="max-width: 650px; padding: 20px; background: transparent; border: none; box-shadow: none;">
+        <div class="modal-content" style="max-width: 750px; padding: 20px; background: transparent; border: none; box-shadow: none;">
             <span class="close" onclick="closeDiploma()" style="color: #ffd700; top: 0; right: 0;">&times;</span>
             <div class="diploma-card" id="diplomaCard">
+                <!-- Монумент на дипломе -->
+                <img src="monument.png" alt="" class="diploma-monument">
+                
                 <div class="diploma-seal">🏅</div>
                 <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
                 <div class="subtitle-dip">Уральский литературный меридиан</div>
@@ -387,7 +373,7 @@
                 
                 <input type="text" id="userNameInput" class="diploma-name-input" placeholder="Введите ваше имя и фамилию" autocomplete="off">
                 
-                <p class="diploma-text">успешно открыл(а) <strong id="diplomaCount" style="color: #8b4513 !important; font-size: 1.3em;">0</strong> из 24 тайн<br>адвент-календаря и обладает глубокими знаниями<br>географии и литературы Урала.</p>
+                <p class="diploma-text">успешно открыл(а) <strong id="diplomaCount" style="color: #8b4513; font-size: 1.3em;">0</strong> из 24 тайн<br>адвент-календаря и обладает глубокими знаниями<br>географии и литературы Урала.</p>
                 
                 <div class="diploma-footer">
                     <p id="diplomaDate" style="font-style: italic;"></p>
@@ -395,13 +381,13 @@
                 </div>
             </div>
             <div style="text-align: center; margin-top: 20px;">
-                <button class="generate-dip-btn" onclick="window.print()">🖨️ Распечатать / Сохранить как PDF</button>
+                <button class="generate-dip-btn" onclick="printDiploma()">🖨️ Распечатать / Сохранить как PDF</button>
             </div>
         </div>
     </div>
 
     <script>
-        const DEBUG_MODE = false; // Поменяйте на false перед публикацией!
+        const DEBUG_MODE = false;
 
         let maxOpenedDay = parseInt(localStorage.getItem('uralAdventMaxDay')) || 0;
         if (DEBUG_MODE) maxOpenedDay = 24;
@@ -475,7 +461,7 @@
                 const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
                 const distance = 40 + Math.random() * 40;
                 particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px';
                 element.appendChild(particle);
                 setTimeout(() => particle.remove(), 1200);
             }
@@ -531,6 +517,131 @@
         }
 
         function closeDiploma() { document.getElementById('diplomaModal').style.display = 'none'; }
+
+        // НОВАЯ ФУНКЦИЯ ПЕЧАТИ — открывает отдельное окно только с дипломом
+        function printDiploma() {
+            const diplomaContent = document.getElementById('diplomaCard').innerHTML;
+            const userName = document.getElementById('userNameInput').value || '_________________';
+            const count = document.getElementById('diplomaCount').textContent;
+            const date = document.getElementById('diplomaDate').textContent;
+            
+            const printWindow = window.open('', '_blank', 'width=900,height=700');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="ru">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Сертификат знатока</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+                    <style>
+                        @page {
+                            size: A4 landscape;
+                            margin: 1cm;
+                        }
+                        body {
+                            margin: 0;
+                            padding: 20px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            min-height: 100vh;
+                            background: #fff;
+                        }
+                        .diploma-card {
+                            background: #fdfbf7;
+                            border: 4px double #d4af37;
+                            padding: 50px 40px;
+                            text-align: center;
+                            font-family: 'Cormorant Garamond', serif;
+                            position: relative;
+                            width: 100%;
+                            max-width: 900px;
+                            box-sizing: border-box;
+                        }
+                        .diploma-card::before {
+                            content: '';
+                            position: absolute;
+                            top: 10px; left: 10px; right: 10px; bottom: 10px;
+                            border: 1px solid #b8860b;
+                            pointer-events: none;
+                        }
+                        .diploma-card h2 {
+                            color: #8b4513;
+                            font-size: 2.5em;
+                            text-transform: uppercase;
+                            letter-spacing: 3px;
+                            margin-bottom: 15px;
+                        }
+                        .diploma-card .subtitle-dip {
+                            color: #555;
+                            font-size: 1.3em;
+                            font-style: italic;
+                            margin-bottom: 25px;
+                        }
+                        .diploma-card .diploma-text {
+                            font-size: 1.4em;
+                            line-height: 1.6;
+                            color: #2c1810;
+                            margin-bottom: 15px;
+                        }
+                        .diploma-card .user-name {
+                            font-family: 'Marck Script', cursive;
+                            font-size: 3.5em;
+                            color: #b8860b;
+                            margin: 20px 0 30px;
+                            border-bottom: 2px solid #d4af37;
+                            padding-bottom: 10px;
+                        }
+                        .diploma-card .diploma-seal {
+                            font-size: 4em;
+                            margin: 20px 0;
+                        }
+                        .diploma-card .diploma-footer {
+                            margin-top: 35px;
+                            font-size: 1.1em;
+                            color: #555;
+                            border-top: 1px solid #d4af37;
+                            padding-top: 15px;
+                        }
+                        .diploma-monument {
+                            position: absolute;
+                            right: 30px;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            width: 200px;
+                            opacity: 0.12;
+                            pointer-events: none;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="diploma-card">
+                        <img src="monument.png" alt="" class="diploma-monument">
+                        <div class="diploma-seal">🏅</div>
+                        <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
+                        <div class="subtitle-dip">Уральский литературный меридиан</div>
+                        <p class="diploma-text">Настоящий документ подтверждает, что</p>
+                        <div class="user-name">${userName}</div>
+                        <p class="diploma-text">успешно открыл(а) <strong>${count}</strong> из 24 тайн<br>адвент-календаря и обладает глубокими знаниями<br>географии и литературы Урала.</p>
+                        <div class="diploma-footer">
+                            <p style="font-style: italic;">${date}</p>
+                            <p style="margin-top: 10px; font-weight: bold;">МБУК «Центральная городская библиотека» г. Нижний Тагил</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            
+            // Ждем загрузки шрифтов и картинки, потом печатаем
+            printWindow.onload = function() {
+                setTimeout(() => {
+                    printWindow.focus();
+                    printWindow.print();
+                    printWindow.close();
+                }, 500);
+            };
+        }
 
         window.onclick = function(event) {
             if (event.target == document.getElementById('modal')) closeModal();
