@@ -29,17 +29,20 @@
 
         /* --- ШАПКА С МОНУМЕНТОМ --- */
         .header-flex {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            padding: 30px 20px 20px;
-            background: transparent;
-        }
+    display: flex;
+    align-items: stretch;   /* было center — теперь растягиваем на всю высоту */
+    gap: 30px;
+    padding: 30px 20px 20px;
+    background: transparent;
+}
 
-        .monument-wrapper {
-            flex-shrink: 0;
-            width: 220px;
-        }
+       .monument-wrapper {
+    flex-shrink: 0;
+    width: 340px;           /* было 220 — стало крупнее */
+    display: flex;
+    align-items: center;    /* картинка по центру по вертикали */
+    justify-content: center;
+}
 
         .monument {
             display: block;
