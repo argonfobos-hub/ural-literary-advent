@@ -474,21 +474,24 @@
             const readBtnHtml = data.readLink ? `<a href="${data.readLink}" target="_blank" class="read-btn">📖 Читать книгу</a>` : '';
 
             modalBody.innerHTML = `
-                ${imageHtml}
-                <h2>День ${data.day}: ${data.title}</h2>
-                <h3>📚 ${data.author} ${data.work}</h3>
-                <p><strong>📍 Локация:</strong> ${data.location}</p>
-                <div class="quote">"${data.quote}"</div>
-                <h3>💡 Интересный факт:</h3>
-                <p>${data.fact}</p>
-                <div class="question">
-                    <strong>❓ Вопрос для читателя:</strong><br>
-                    ${data.question}
-                    <button class="show-answer-btn" onclick="toggleAnswer(${data.day})">💡 Показать ответ</button>
-                    <div class="answer" id="answer-${data.day}"><strong>Ответ:</strong> ${data.answer}</div>
-                </div>
-                ${readBtnHtml}
-            `;
+    ${imageHtml}
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+        <h2 style="margin: 0;">День ${data.day}: ${data.title}</h2>
+        <span style="background: #d4af37; color: #1a1a1a; padding: 5px 12px; border-radius: 15px; font-size: 0.9em; font-weight: bold; white-space: nowrap;">${data.age}</span>
+    </div>
+    <h3>📚 ${data.author} ${data.work}</h3>
+    <p><strong>📍 Локация:</strong> ${data.location}</p>
+    <div class="quote">"${data.quote}"</div>
+    <h3>💡 Интересный факт:</h3>
+    <p>${data.fact}</p>
+    <div class="question">
+        <strong>❓ Вопрос для читателя:</strong><br>
+        ${data.question}
+        <button class="show-answer-btn" onclick="toggleAnswer(${data.day})">💡 Показать ответ</button>
+        <div class="answer" id="answer-${data.day}"><strong>Ответ:</strong> ${data.answer}</div>
+    </div>
+    <a href="${data.catalogLink}" target="_blank" style="display: block; background: #2c5f2d; color: white; text-align: center; padding: 12px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 15px;">📖 Найти в каталоге библиотеки</a>
+`;
             modal.style.display = 'block';
         }
 
