@@ -174,13 +174,13 @@
         }
         .show-answer-btn:hover { background: rgba(76, 175, 80, 0.35); color: #c8e6c9; }
 
-        /* Кнопка "Читать книгу" */
-        .read-btn {
-            display: inline-block;
+        /* Кнопка "Найти в каталоге" */
+        .catalog-btn {
+            display: block;
             margin-top: 25px;
             padding: 12px 28px;
-            background: linear-gradient(90deg, #b8860b, #ffd700);
-            color: #0a2e22;
+            background: #2c5f2d;
+            color: white;
             font-weight: bold;
             text-decoration: none;
             border-radius: 6px;
@@ -188,392 +188,12 @@
             font-size: 1.05em;
             transition: all 0.3s ease;
             text-align: center;
-        }
-        .read-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
-        }
-
-        footer { background: rgba(0, 0, 0, 0.4); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); margin-top: 40px; }
-        .footer-title { color: #d4af37; font-size: 1.1em; margin-bottom: 15px; letter-spacing: 1px; line-height: 1.5; }
-        .footer-contacts { color: rgba(244, 228, 193, 0.9); font-size: 1em; line-height: 2; }
-        .footer-contacts a { color: #ffd700; text-decoration: none; transition: color 0.3s; }
-        .footer-contacts a:hover { color: #fff8dc; text-decoration: underline; }
-        .footer-copyright { margin-top: 20px; font-style: italic; opacity: 0.7; font-size: 0.9em; color: rgba(244, 228, 193, 0.8); }
-
-        .diploma-card {
-            background: #fdfbf7; color: #2c1810 !important;
-            border: 4px double #d4af37; padding: 40px 30px; text-align: center;
-            position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
-            font-family: 'Cormorant Garamond', serif;
-        }
-        .diploma-card::before { content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid #b8860b; pointer-events: none; }
-        .diploma-card h2 { color: #8b4513 !important; font-size: 2.2em; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; -webkit-text-fill-color: #8b4513 !important; text-shadow: none; }
-        .diploma-card .subtitle-dip { color: #555 !important; font-size: 1.2em; font-style: italic; margin-bottom: 20px; }
-
-        .diploma-monument {
-            width: 180px;
-            height: auto;
-            margin: 0 auto 20px;
-            display: block;
-        }
-
-        .diploma-name-input {
-            font-family: 'Marck Script', cursive; font-size: 3.2em; color: #b8860b !important;
-            text-align: center; background: transparent; border: none; border-bottom: 2px solid #d4af37;
-            width: 90%; margin: 10px auto 25px; display: block; outline: none;
-        }
-        .diploma-name-input::placeholder { color: #ccc !important; font-size: 0.45em; font-family: 'Georgia', serif; letter-spacing: 1px; }
-
-        .diploma-text { font-size: 1.3em; line-height: 1.6; color: #2c1810 !important; }
-        .diploma-footer { margin-top: 30px; font-size: 1em; color: #2c1810 !important; border-top: 1px solid #d4af37; padding-top: 15px; }
-        .diploma-footer p { color: #2c1810 !important; }
-        .generate-dip-btn { margin-top: 20px; padding: 10px 25px; background: #8b4513; color: #fdfbf7 !important; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; font-family: 'Cormorant Garamond', serif; transition: background 0.3s; }
-        .generate-dip-btn:hover { background: #a0522d; }
-
-        .garland {
-            position: fixed; top: 0; bottom: 0; width: 80px; z-index: 40; pointer-events: none;
-            opacity: 0; transition: opacity 2s ease;
-        }
-        .garland-left { left: 0; }
-        .garland-right { right: 0; }
-
-        .show-garlands .garland { opacity: 1; }
-
-        .garland svg { width: 100%; height: 100%; }
-        .bulb { animation: bulbGlow 1.5s infinite alternate; }
-        .bulb:nth-child(2n) { animation-delay: 0.3s; }
-        .bulb:nth-child(3n) { animation-delay: 0.6s; }
-        .bulb:nth-child(4n) { animation-delay: 0.9s; }
-
-        @keyframes bulbGlow {
-            0% { filter: drop-shadow(0 0 2px currentColor) brightness(0.8); opacity: 0.7; }
-            100% { filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor) brightness(1.4); opacity: 1; }
-        }
-
-        @media (max-width: 768px) {
-            .header-flex { flex-direction: column; text-align: center; gap: 20px; }
-            .monument-wrapper { width: 180px; }
-            .header-content { text-align: center; }
-            .header-content .divider { margin: 15px auto; }
-            h1 { font-size: 1.8em; letter-spacing: 1px; }
-            .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
-            .day-number { font-size: 2.2em; }
-            .modal-content, .diploma-card { padding: 25px 15px; margin: 20px auto; }
-            .diploma-name-input { font-size: 2.2em; }
-            .garland { width: 50px; }
-        }
-
-        @page { size: A4 portrait; margin: 1cm; }
-        @media print {
-            html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
-            .fog-container, .garland, .container, footer, #modal { display: none !important; }
-            #diplomaModal { display: block !important; position: static !important; background: transparent !important; width: 100% !important; height: auto !important; overflow: visible !important; animation: none !important; padding: 0 !important; margin: 0 !important; }
-            #diplomaModal .modal-content { display: block !important; position: static !important; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; animation: none !important; }
-            #diplomaModal .close, .generate-dip-btn { display: none !important; }
-            .diploma-card { position: static !important; box-shadow: none !important; margin: 0 auto !important; width: 19cm !important; max-width: 19cm !important; padding: 1.5cm !important; border: 4px double #d4af37 !important; background: #fff !important; page-break-inside: avoid; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .diploma-monument { width: 150px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .diploma-text, .diploma-footer, .diploma-footer p { color: #000 !important; }
-        }
-    </style>
-</head>
-<body>
-    <div class="fog-container">
-        <div class="fog-light fog-1"></div>
-        <div class="fog-light fog-2"></div>
-        <div class="fog-light fog-3"></div>
-    </div>
-
-    <div class="garland garland-left">
-        <svg viewBox="0 0 80 1000" preserveAspectRatio="none">
-            <path d="M 40 0 Q 20 50 40 100 Q 60 150 40 200 Q 20 250 40 300 Q 60 350 40 400 Q 20 450 40 500 Q 60 550 40 600 Q 20 650 40 700 Q 60 750 40 800 Q 20 850 40 900 Q 60 950 40 1000" stroke="#333" stroke-width="2" fill="none"/>
-            <circle class="bulb" cx="30" cy="50" r="8" fill="#ff0000" style="color: #ff0000;"/>
-            <circle class="bulb" cx="50" cy="150" r="8" fill="#00ff00" style="color: #00ff00;"/>
-            <circle class="bulb" cx="30" cy="250" r="8" fill="#0000ff" style="color: #0000ff;"/>
-            <circle class="bulb" cx="50" cy="350" r="8" fill="#ffff00" style="color: #ffff00;"/>
-            <circle class="bulb" cx="30" cy="450" r="8" fill="#ff0000" style="color: #ff0000;"/>
-            <circle class="bulb" cx="50" cy="550" r="8" fill="#00ff00" style="color: #00ff00;"/>
-            <circle class="bulb" cx="30" cy="650" r="8" fill="#0000ff" style="color: #0000ff;"/>
-            <circle class="bulb" cx="50" cy="750" r="8" fill="#ffff00" style="color: #ffff00;"/>
-            <circle class="bulb" cx="30" cy="850" r="8" fill="#ff0000" style="color: #ff0000;"/>
-            <circle class="bulb" cx="50" cy="950" r="8" fill="#00ff00" style="color: #00ff00;"/>
-        </svg>
-    </div>
-    <div class="garland garland-right">
-        <svg viewBox="0 0 80 1000" preserveAspectRatio="none">
-            <path d="M 40 0 Q 60 50 40 100 Q 20 150 40 200 Q 60 250 40 300 Q 20 350 40 400 Q 60 450 40 500 Q 20 550 40 600 Q 60 650 40 700 Q 20 750 40 800 Q 60 850 40 900 Q 20 950 40 1000" stroke="#333" stroke-width="2" fill="none"/>
-            <circle class="bulb" cx="50" cy="50" r="8" fill="#ffff00" style="color: #ffff00;"/>
-            <circle class="bulb" cx="30" cy="150" r="8" fill="#ff0000" style="color: #ff0000;"/>
-            <circle class="bulb" cx="50" cy="250" r="8" fill="#00ff00" style="color: #00ff00;"/>
-            <circle class="bulb" cx="30" cy="350" r="8" fill="#0000ff" style="color: #0000ff;"/>
-            <circle class="bulb" cx="50" cy="450" r="8" fill="#ffff00" style="color: #ffff00;"/>
-            <circle class="bulb" cx="30" cy="550" r="8" fill="#ff0000" style="color: #ff0000;"/>
-            <circle class="bulb" cx="50" cy="650" r="8" fill="#00ff00" style="color: #00ff00;"/>
-            <circle class="bulb" cx="30" cy="750" r="8" fill="#0000ff" style="color: #0000ff;"/>
-            <circle class="bulb" cx="50" cy="850" r="8" fill="#ffff00" style="color: #ffff00;"/>
-            <circle class="bulb" cx="30" cy="950" r="8" fill="#ff0000" style="color: #ff0000;"/>
-        </svg>
-    </div>
-
-    <div class="container">
-        <header class="header-flex">
-            <div class="monument-wrapper">
-                <img src="monument.png" alt="Монумент «Урал — опорный край державы»" class="monument">
-            </div>
-            <div class="header-content">
-                <div class="library-name">Муниципальное бюджетное учреждение культуры<br>«Центральная городская библиотека» г. Нижний Тагил</div>
-                <div class="counter" id="openCounter">Открыто тайн: 0 из 24</div>
-                <h1>УРАЛЬСКИЙ ЛИТЕРАТУРНЫЙ МЕРИДИАН</h1>
-                <div class="divider"></div>
-                <p class="subtitle">Адвент-календарь к Году географии в России</p>
-            </div>
-        </header>
-
-        <div class="calendar-grid" id="calendarGrid"></div>
-
-        <div class="diploma-btn-container">
-            <button class="diploma-btn" onclick="openDiplomaModal()">🏆 Получить именной диплом</button>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-title">Муниципальное бюджетное учреждение культуры<br>«Центральная городская библиотека»</div>
-        <div class="footer-contacts">
-            <div>📍 г. Нижний Тагил</div>
-            <div>📧 <a href="mailto:cgb@tagillib.ru">cgb@tagillib.ru</a></div>
-            <div>📞 +7 (3435) 412-888</div>
-            <div>📘 VK: <a href="https://vk.com/cgbnt" target="_blank">госпаблик</a></div>
-        </div>
-        <div class="footer-copyright">© 2026 • Адвент-календарь «Уральский литературный меридиан»</div>
-    </footer>
-
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <div id="modalBody"></div>
-        </div>
-    </div>
-
-    <div id="diplomaModal" class="modal">
-        <div class="modal-content" style="max-width: 650px; padding: 20px; background: transparent; border: none; box-shadow: none;">
-            <span class="close" onclick="closeDiploma()" style="color: #ffd700; top: 0; right: 0;">&times;</span>
-            <div class="diploma-card" id="diplomaCard">
-                <img src="monument.png" alt="" class="diploma-monument">
-                <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
-                <div class="subtitle-dip">Уральский литературный меридиан</div>
-                <p class="diploma-text">Настоящий документ подтверждает, что</p>
-                <input type="text" id="userNameInput" class="diploma-name-input" placeholder="Введите ваше имя и фамилию" autocomplete="off">
-                <p class="diploma-text">успешно открыл(а) <strong id="diplomaCount" style="color: #8b4513 !important; font-size: 1.3em;">0</strong> из 24 тайн<br>адвент-календаря и обладает глубокими знаниями<br>географии и литературы Урала.</p>
-                <div class="diploma-footer">
-                    <p id="diplomaDate" style="font-style: italic;"></p>
-                    <p style="margin-top: 10px; font-weight: bold;">МБУК «Центральная городская библиотека» г. Нижний Тагил</p>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: 20px;">
-                <button class="generate-dip-btn" onclick="window.print()">🖨️ Распечатать / Сохранить как PDF</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const DEBUG_MODE = false;
-        let maxOpenedDay = parseInt(localStorage.getItem('uralAdventMaxDay')) || 0;
-        if (DEBUG_MODE) maxOpenedDay = 24;
-
-           <!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уральский литературный меридиан | Адвент-календарь</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Marck+Script&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Georgia', serif;
-            background-color: #0a2e22;
-            min-height: 100vh;
-            color: #f4e4c1;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .fog-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
-        .fog-light { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.5; animation: fogFloat 40s ease-in-out infinite alternate; }
-        .fog-1 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(90, 180, 120, 0.7), transparent 70%); top: -10%; left: -5%; animation-duration: 45s; }
-        .fog-2 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(70, 160, 100, 0.6), transparent 70%); bottom: -10%; right: -5%; animation-duration: 50s; animation-delay: -15s; }
-        .fog-3 { width: 800px; height: 500px; background: radial-gradient(circle, rgba(110, 190, 130, 0.5), transparent 70%); top: 40%; left: 30%; animation-duration: 55s; animation-delay: -25s; }
-        @keyframes fogFloat { 0% { transform: translate(0, 0) scale(1); opacity: 0.4; } 50% { transform: translate(60px, -50px) scale(1.2); opacity: 0.6; } 100% { transform: translate(-50px, 60px) scale(0.9); opacity: 0.4; } }
-
-        .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; padding: 0 20px; }
-
-        .header-flex {
-            display: flex;
-            align-items: stretch;
-            gap: 30px;
-            padding: 30px 20px 20px;
-            background: transparent;
-        }
-
-        .monument-wrapper {
-            flex-shrink: 0;
-            width: 340px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .monument {
-            display: block;
-            width: 100%;
-            height: auto;
-            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.35));
-            opacity: 0;
-            transform: scale(0.92);
-            animation: monumentIn 1.2s ease 0.3s forwards;
-        }
-
-        .monument:hover {
-            filter: drop-shadow(0 0 26px rgba(255, 215, 0, 0.6));
-            transition: filter 0.4s ease;
-        }
-
-        @keyframes monumentIn {
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .header-content {
-            flex: 1;
-            text-align: left;
-        }
-
-        .header-content .library-name {
-            font-size: 1em;
-            letter-spacing: 1px;
-            color: rgba(244, 228, 193, 0.9);
-            margin-bottom: 10px;
-            font-weight: normal;
-            line-height: 1.5;
-        }
-
-        .header-content .counter {
-            color: #ffd700;
-            font-size: 1.1em;
-            margin-bottom: 15px;
-            font-style: italic;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
-        }
-
-        .header-content h1 {
-            font-size: 2.8em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b8860b 0%, #ffd700 20%, #fff8dc 40%, #ffd700 60%, #b8860b 80%, #ffd700 100%);
-            background-size: 200% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: goldFlow 6s linear infinite;
-            margin-bottom: 10px;
-            line-height: 1.2;
-            font-weight: normal;
-            letter-spacing: 2px;
-        }
-
-        @keyframes goldFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-
-        .header-content .divider {
-            width: 180px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #d4af37, transparent);
-            margin: 15px 0;
-        }
-
-        .header-content .subtitle {
-            font-size: 1.2em;
-            color: rgba(244, 228, 193, 0.95);
-            font-style: italic;
-            letter-spacing: 1px;
-        }
-
-        .calendar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 25px; margin-bottom: 30px; padding: 20px 0; }
-        .day-box { aspect-ratio: 1; background: linear-gradient(145deg, #0f2a1f 0%, #081a13 100%); border: 2px solid #d4af37; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 175, 55, 0.2); opacity: 0; transform: translateY(30px); animation: boxAppear 0.7s ease forwards; }
-        @keyframes boxAppear { to { opacity: 1; transform: translateY(0); } }
-        .day-box::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: radial-gradient(circle, rgba(255, 215, 0, 0.3), transparent 70%); border-radius: 50%; transform: translate(-50%, -50%); transition: all 0.5s ease; pointer-events: none; }
-        .day-box:hover::after { width: 200%; height: 200%; }
-        .day-box:hover { transform: translateY(-8px) scale(1.04); border-color: #ffd700; box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 215, 0, 0.4); }
-
-        .day-box.locked { opacity: 0.35; cursor: not-allowed; filter: grayscale(1); }
-        .day-box.locked:hover { transform: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); border-color: #555; }
-        .day-box.locked::after { display: none; }
-        .lock-icon { font-size: 1.8em; margin-bottom: 5px; }
-
-        .day-number { font-size: 2.8em; font-weight: bold; color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3); margin-bottom: 8px; }
-        .day-title { font-size: 0.85em; text-align: center; padding: 0 10px; color: #f4e4c1; line-height: 1.3; }
-
-        .diploma-btn-container { text-align: center; margin-bottom: 60px; }
-        .diploma-btn {
-            display: inline-block; padding: 14px 40px;
-            background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b); background-size: 200% 100%;
-            color: #0a2e22; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;
-            font-size: 1.2em; transition: all 0.3s; animation: goldFlow 3s linear infinite;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-        }
-        .diploma-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
-
-        .particle { position: absolute; width: 6px; height: 6px; background: radial-gradient(circle, #fff8dc 0%, #ffd700 40%, transparent 70%); border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255, 215, 0, 0.5); animation: particleFloat 1.2s ease-out forwards; }
-        @keyframes particleFloat { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); } }
-
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(5, 20, 15, 0.92); animation: fadeIn 0.3s; overflow-y: auto; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .modal-content { background: linear-gradient(135deg, #0f2a1f 0%, #081a13 100%); margin: 40px auto; padding: 40px; border: 2px solid #d4af37; border-radius: 12px; width: 90%; max-width: 750px; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7); animation: modalOpen 0.5s ease; }
-        @keyframes modalOpen { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .close { position: absolute; right: 20px; top: 15px; font-size: 2em; color: #d4af37; cursor: pointer; transition: all 0.3s; line-height: 1; }
-        .close:hover { color: #ffd700; transform: rotate(90deg); }
-
-        .modal-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 25px; border: 1px solid rgba(212, 175, 55, 0.4); }
-        .modal h2 { color: #ffd700; margin-bottom: 20px; font-size: 1.8em; text-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
-        .modal h3 { color: #d4af37; margin: 20px 0 10px 0; font-size: 1.2em; }
-        .modal p { line-height: 1.8; margin-bottom: 15px; color: #f4e4c1; }
-        .quote { font-style: italic; border-left: 3px solid #d4af37; padding: 15px 20px; margin: 20px 0; color: #e8d5a3; background: rgba(212, 175, 55, 0.08); border-radius: 0 8px 8px 0; }
-        .question { background: rgba(212, 175, 55, 0.12); padding: 18px; border-radius: 8px; margin-top: 25px; border: 1px solid rgba(212, 175, 55, 0.4); }
-
-        .answer { display: none; margin-top: 15px; padding: 15px; background: rgba(76, 175, 80, 0.15); border: 1px solid #4CAF50; border-radius: 8px; color: #a5d6a7; }
-        .answer.show { display: block; }
-
-        .show-answer-btn {
-            display: block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            background: rgba(76, 175, 80, 0.2);
             border: 1px solid #4CAF50;
-            color: #a5d6a7;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.95em;
-            font-family: 'Georgia', serif;
-            transition: all 0.3s;
         }
-        .show-answer-btn:hover { background: rgba(76, 175, 80, 0.35); color: #c8e6c9; }
-
-        /* Кнопка "Читать книгу" */
-        .read-btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 28px;
-            background: linear-gradient(90deg, #b8860b, #ffd700);
-            color: #0a2e22;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 6px;
-            font-family: 'Georgia', serif;
-            font-size: 1.05em;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-        .read-btn:hover {
+        .catalog-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            background: #3a7a3b;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
         }
 
         footer { background: rgba(0, 0, 0, 0.4); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); margin-top: 40px; }
@@ -762,7 +382,7 @@
         let maxOpenedDay = parseInt(localStorage.getItem('uralAdventMaxDay')) || 0;
         if (DEBUG_MODE) maxOpenedDay = 24;
 
-            const days = [
+        const days = [
             { day: 1, title: "Философия уральского дела", author: "Д. Н. Мамин-Сибиряк", work: "«Приваловские миллионы»", location: "Вымышленный город Нарицк (реальный прототип — Екатеринбург)", age: "16+", image: "day-01.jpg", quote: "Завод жил своей особенной, замкнутой жизнью, и эта жизнь была полна своих маленьких радостей и больших горестей.", fact: "Мамин-Сибиряк первым в русской литературе сделал уральский завод не просто фоном, а живым организмом со своим характером и ритмом.", question: "Как звали главного героя романа, молодого наследника, который пытается навести порядок на доставшемся ему предприятии?", answer: "Владимир Привалов", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
             { day: 2, title: "Тайна Сысертских гор", author: "П. П. Бажов", work: "«Каменный цветок»", location: "г. Сысерть, окрестные горы", age: "6+", image: "day-02.jpg", quote: "Тут, вишь, какая штука: камень он хоть и твердый, а тоже жить хочет. Только жизнь у него своя, каменная...", fact: "Реальные прототипы бажовских мест легко узнать: это окрестности Сысерти, где писатель жил и работал в молодости.", question: "Из какого именно уральского минерала, добываемого в Гумёшевском руднике, Данила пытался воссоздать красоту живого растения?", answer: "Малахит", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
             { day: 3, title: "Малахитовое сердце Урала", author: "П. П. Бажов", work: "«Малахитовая шкатулка»", location: "г. Полевской, Гумёшевский рудник", age: "6+", image: "day-03.jpg", quote: "Малахит-то наш не простой камень, он с нутром, с душой. Как посветишь на него, так он и играет, будто живой.", fact: "Гумёшевский рудник называют «малахитовой кладовой Урала». Отсюда камень везли для знаменитых изделий уральских камнерезов.", question: "Какой знаменитый петербургский музей украшен малахитовыми колоннами и «вазой-торшером» из уральского камня?", answer: "Эрмитаж", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
@@ -782,7 +402,13 @@
             { day: 17, title: "Тени нижнетагильских улиц", author: "А. В. Сальников", work: "«Оккульттрегер»", location: "Нижний Тагил (узнаваемый прототип)", age: "16+", image: "day-17.jpg", quote: "Город спит, но его тени не дремлют. Они выползают из подвалов, прячутся в подъездах, и только тот, кто знает, как с ними обращаться, может защитить обычных людей...", fact: "«Оккульттрегер» Алексея Сальникова — это уникальное произведение, в котором городское фэнтези переплетается с реальностью уральского промышленного города. Главный герой — бывший оперативник, который становится охотником за сверхъестественным. Действие разворачивается в городе, легко узнаваемом как Нижний Тагил, хотя автор и не называет его прямо.", question: "В каком уральском городе, легко узнаваемом по описаниям, разворачивается действие романа «Оккульттрегер»?", answer: "Нижний Тагил", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
             { day: 18, title: "Хроники уральской столицы", author: "А. В. Иванов", work: "«Ёбург»", location: "Екатеринбург", age: "16+", image: "day-18.jpg", quote: "Екатеринбург — это не просто город на карте. Это ритм, характер, особая энергия, которую невозможно спутать ни с чем...", fact: "«Ёбург» Алексея Иванова — это документальная книга о Екатеринбурге, написанная в соавторстве с редакцией журнала «Русский пионер» в 2013 году. Книга рассказывает о новейшей истории города, его людях, событиях и мифах. Это портрет уральской столицы в лицах, голосах и историях — от легендарных 90-х до современности.", question: "Какое неофициальное название Екатеринбурга вынесено в заглавие книги Алексея Иванова?", answer: "Ёбург", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
             { day: 19, title: "Тайны Мурзинской слободы", author: "Д. Н. Мамин-Сибиряк", work: "Очерк «Самоцветы»", location: "Село Мурзинка, Свердловская область", age: "12+", image: "day-19.jpg", quote: "Мурзинка — село, где каждый камень в земле хранит историю, а каждый житель — немного мастер...", fact: "В этом очерке Мамин-Сибиряк подробно описывает быт, историю добычи камней и труд мастеров в Мурзинке, называя её уникальным центром камнерезного промысла.", question: "Какой знаменитый зелёный драгоценный камень был впервые найден на Урале именно в этих краях?", answer: "Изумруд", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
-            { day: 20, title: "Весёлые тропы Урала", author: "С. А. Лаврова", work: "«Потешные прогулки по Уралу»", location: "Урал", age: "6+", image: "day-
+            { day: 20, title: "Весёлые тропы Урала", author: "С. А. Лаврова", work: "«Потешные прогулки по Уралу»", location: "Урал", age: "6+", image: "day-20.jpg", quote: "Урал — это не только горы и заводы. Это ещё и удивительные истории, забавные случаи и тайны, которые ждут тех, кто не боится отправиться в путешествие...", fact: "Светлана Лаврова — екатеринбургская писательница, которая создаёт удивительные книги для детей и взрослых о родном крае. «Потешные прогулки по Уралу» — это увлекательное путешествие по самым интересным местам региона: от старинных легенд до забавных фактов, которые удивят даже взрослых.", question: "Из какого уральского города родом писательница Светлана Лаврова, автор книги «Потешные прогулки по Уралу»?", answer: "Екатеринбург (Свердловск)", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
+            { day: 21, title: "Рождество на заводах", author: "Д. Н. Мамин-Сибиряк", work: "«Ёлка» и другие рождественские рассказы", location: "Уральские заводы, конец XIX века", age: "6+", image: "day-21.jpg", quote: "На уральских заводах Рождество — это не только праздник, но и день, когда завод замирает и отдыхает...", fact: "Мамин-Сибиряк написал несколько трогательных рождественских рассказов о жизни уральских рабочих.", question: "Как звали маленькую девочку из бедной семьи, ставшую главной героиней рождественского рассказа Мамина-Сибиряка «Ёлка»?", answer: "Алёнка", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
+            { day: 22, title: "Цена уральского золота", author: "А. В. Иванов", work: "«Золото бунта, или Вниз по реке теснин»", location: "Урал, горнозаводские посёлки", age: "16+", image: "day-22.jpg", quote: "Роман о золотодобытчиках на Урале в XIX веке, действие происходит на одной из уральских рек...", fact: "В текст «Золота бунта» включено большое количество этнографического материала, причём автор не делает попыток пояснить значение устаревших слов и местных терминов, предлагая читателю самостоятельно погрузиться в созданную им атмосферу.", question: "На какой уральской реке разворачивается действие романа «Золото бунта»?", answer: "Чусовая", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
+            { day: 23, title: "Тайны земли уральской", author: "А. Г. Бармин", work: "«Руда»", location: "Урал, 18 век", age: "12+", image: "day-23.jpg", quote: "Роман о мальчике, который попадает в среду рудознатцев и горных мастеров Урала в 18 веке...", fact: "«Руда» — на самом деле трилогия. В неё входят три исторических романа: «Рудознатцы» (1935), «Старый соболь» (1939) и «Гамаюн» (1952). Единым изданием под названием «Руда» трилогия вышла в 1952 году.", question: "Какие три романа входят в трилогию «Руда»?", answer: "«Рудознатцы», «Старый соболь», «Гамаюн»", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" },
+            { day: 24, title: "Урал — опорный край державы", author: "А. Т. Твардовский", work: "Поэма «За далью — даль»", location: "Весь Урал: от предгорий до Полярного круга", age: "12+", image: "day-24.jpg", quote: "Урал — опорный край державы, Её добытчик и кузнец...", fact: "Эти строки, написанные в 1950-е годы, стали самым точным и емким определением роли Урала в истории и экономике всей страны.", question: "Какую великую реку пересекает поезд в поэме, символизируя въезд на уральскую землю и встречу с «опорным краем»?", answer: "Кама", catalogLink: "http://www.tagillib.ru:8087/jirbis2/index.php?option=com_irbis&view=irbis&Itemid=114" }
+        ];
+
         const calendarGrid = document.getElementById('calendarGrid');
 
         function updateCounter() {
@@ -847,7 +473,6 @@
             const modalBody = document.getElementById('modalBody');
 
             const imageHtml = data.image ? `<img src="${data.image}" alt="${data.title}" class="modal-image" onerror="this.style.display='none'">` : '';
-            const readBtnHtml = data.readLink ? `<a href="${data.readLink}" target="_blank" class="read-btn">📖 Читать книгу</a>` : '';
 
             modalBody.innerHTML = `
     ${imageHtml}
@@ -866,117 +491,7 @@
         <button class="show-answer-btn" onclick="toggleAnswer(${data.day})">💡 Показать ответ</button>
         <div class="answer" id="answer-${data.day}"><strong>Ответ:</strong> ${data.answer}</div>
     </div>
-    <a href="${data.catalogLink}" target="_blank" style="display: block; background: #2c5f2d; color: white; text-align: center; padding: 12px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 15px;">📖 Найти в каталоге библиотеки</a>
-`;
-            modal.style.display = 'block';
-        }
-
-        function toggleAnswer(dayNum) {
-            const answerDiv = document.getElementById(`answer-${dayNum}`);
-            answerDiv.classList.toggle('show');
-        }
-
-        function closeModal() { document.getElementById('modal').style.display = 'none'; }
-
-        function openDiplomaModal() {
-            document.getElementById('diplomaCount').textContent = maxOpenedDay;
-            const today = new Date();
-            document.getElementById('diplomaDate').textContent = `Дата получения: ${today.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-            document.getElementById('diplomaModal').style.display = 'block';
-        }
-
-        function closeDiploma() { document.getElementById('diplomaModal').style.display = 'none'; }
-
-        window.onclick = function(event) {
-            if (event.target == document.getElementById('modal')) closeModal();
-            if (event.target == document.getElementById('diplomaModal')) closeDiploma();
-        }
-    </script>
-</body>
-</html>
-
-        function updateCounter() {
-            document.getElementById('openCounter').textContent = `Открыто тайн: ${maxOpenedDay} из 24`;
-        }
-        updateCounter();
-
-        function renderGrid() {
-            calendarGrid.innerHTML = '';
-            for (let i = 1; i <= 24; i++) {
-                const dayData = days.find(d => d.day === i) || { day: i, title: `День ${i}` };
-                const dayBox = document.createElement('div');
-                dayBox.className = 'day-box';
-                dayBox.style.animationDelay = `${i * 0.08}s`;
-
-                const isLocked = i > maxOpenedDay + 1;
-                if (isLocked) {
-                    dayBox.classList.add('locked');
-                    dayBox.innerHTML = `<div class="lock-icon">🔒</div><div class="day-number">${i}</div><div class="day-title">Сначала откройте День ${i - 1}</div>`;
-                    dayBox.onclick = (e) => { e.stopPropagation(); alert(`Соблюдайте порядок! Сначала откройте День ${i - 1}.`); };
-                } else {
-                    dayBox.onclick = (e) => { createParticles(e, dayBox); openModal(dayData); };
-                    dayBox.onmouseenter = (e) => createParticles(e, dayBox);
-                    dayBox.innerHTML = `<div class="day-number">${i}</div><div class="day-title">${dayData.title}</div>`;
-                }
-                calendarGrid.appendChild(dayBox);
-            }
-        }
-        renderGrid();
-
-        function createParticles(event, element) {
-            const rect = element.getBoundingClientRect();
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-            for (let i = 0; i < 10; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-                const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
-                const distance = 40 + Math.random() * 40;
-                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
-                element.appendChild(particle);
-                setTimeout(() => particle.remove(), 1200);
-            }
-        }
-
-        function openModal(data) {
-            if (data.day > maxOpenedDay) {
-                maxOpenedDay = data.day;
-                localStorage.setItem('uralAdventMaxDay', maxOpenedDay);
-                updateCounter();
-                renderGrid();
-            }
-
-            if (data.day === 24) {
-                document.body.classList.add('show-garlands');
-            }
-
-            const modal = document.getElementById('modal');
-            const modalBody = document.getElementById('modalBody');
-
-            const imageHtml = data.image ? `<img src="${data.image}" alt="${data.title}" class="modal-image" onerror="this.style.display='none'">` : '';
-            const readBtnHtml = data.readLink ? `<a href="${data.readLink}" target="_blank" class="read-btn">📖 Читать книгу</a>` : '';
-
-            modalBody.innerHTML = `
-    ${imageHtml}
-    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
-        <h2 style="margin: 0;">День ${data.day}: ${data.title}</h2>
-        <span style="background: #d4af37; color: #1a1a1a; padding: 5px 12px; border-radius: 15px; font-size: 0.9em; font-weight: bold; white-space: nowrap;">${data.age}</span>
-    </div>
-    <h3>📚 ${data.author} ${data.work}</h3>
-    <p><strong>📍 Локация:</strong> ${data.location}</p>
-    <div class="quote">"${data.quote}"</div>
-    <h3>💡 Интересный факт:</h3>
-    <p>${data.fact}</p>
-    <div class="question">
-        <strong>❓ Вопрос для читателя:</strong><br>
-        ${data.question}
-        <button class="show-answer-btn" onclick="toggleAnswer(${data.day})">💡 Показать ответ</button>
-        <div class="answer" id="answer-${data.day}"><strong>Ответ:</strong> ${data.answer}</div>
-    </div>
-    <a href="${data.catalogLink}" target="_blank" style="display: block; background: #2c5f2d; color: white; text-align: center; padding: 12px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 15px;">📖 Найти в каталоге библиотеки</a>
+    <a href="${data.catalogLink}" target="_blank" class="catalog-btn">📖 Найти в каталоге библиотеки</a>
 `;
             modal.style.display = 'block';
         }
